@@ -1,0 +1,33 @@
+{
+  "_설명": "모든 값은 바꿀 수 있는 가정입니다. 'example'이 붙은 값은 자리표시자이니 발표 전에 직접 확인해서 고치세요.",
+
+  "usd_krw": 1400,
+  "_usd_krw": "환율 (example)",
+
+  "electricity_krw_per_kwh": 150,
+  "_electricity": "전기요금 원/kWh (example). 학교/기관 요금표 확인",
+
+  "assumed_power_w": 150,
+  "_assumed_power_w": "GPU 로그(gpu_log.csv)가 없을 때 쓰는 평균 전력 가정 (example). 로그가 있으면 실측값 사용",
+
+  "hardware": {
+    "name": "DGX Spark",
+    "price_usd": 4699,
+    "lifetime_years": 3,
+    "utilization": 0.5,
+    "_note": "가격은 2026-02 기준 보도. 감가상각 = 가격 / (수명시간 x 가동률) x 우리가 쓴 시간. 가동률이 낮을수록 시간당 비용이 커짐"
+  },
+
+  "cloud_apis": [
+    {"name": "클라우드 API A (example)", "usd_per_1m_input": 3.0, "usd_per_1m_output": 15.0},
+    {"name": "클라우드 API B (example)", "usd_per_1m_input": 0.5, "usd_per_1m_output": 2.0}
+  ],
+  "_cloud_apis": "비교할 상용 API의 100만 토큰당 가격. 각 회사 가격표에서 확인해 이름과 값을 바꾸세요. 생각(reasoning) 토큰은 보통 출력 요금으로 청구됨",
+
+  "equivalents": [
+    {"name": "아메리카노", "krw": 4500},
+    {"name": "학식 한 끼", "krw": 6000},
+    {"name": "지하철 1회", "krw": 1550}
+  ],
+  "_equivalents": "비용을 감으로 와닿게 바꾸는 단위 (example). 자유롭게 추가"
+}
