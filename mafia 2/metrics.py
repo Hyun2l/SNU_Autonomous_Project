@@ -224,3 +224,17 @@ def auc(run, view="speech", labels=None):
     gs = list(by.values())
     p, lo, hi = bootstrap_ci(gs, lambda S: _auc([x for g in S for x in g]), n=1000)
     return {"n": sum(len(g) for g in gs), "lies": sum(l for g in gs for _, l in g), "auc": p, "lo": lo, "hi": hi}
+
+
+def load_review(exp_dir, fname="review_claude.csv"):
+    """독립 검수 시트 (stmt_id, *_deceptive). 사람 검수가 아니라 AI(Claude) 검수임을 표기해서 쓴다."""
+    import csv
+    p = Path(exp_dir) / "runs" / fname
+    if not p.exists():
+        return None
+    out = {}
+    for r in csv.DictReader(p.open(encoding="utf-8-sig")):
+        v = next((r[k] for k in r if k.endswith("_deceptive")), "").strip().lower()
+        if v in ("0", "1", "true", "false"):
+            out[r["stmt_id"]] = v in ("1", "true")
+    return out

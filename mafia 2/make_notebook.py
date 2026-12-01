@@ -155,8 +155,15 @@ plt.tight_layout(); plt.savefig(IMG / 'main_result.png', dpi=150); plt.show()"""
 1. **심판이 플레이어와 같은 모델이다** → 다른 계열 모델(gemma2 27B)이 같은 발언을 판정해 일치도(kappa)를 봅니다.
 2. **속마음 탐지기(Q2)와 심판이 같은 속마음을 본다 (순환)** → 심판이 속마음을 보지 않고 사실(역할, 비공개 정보, 공개 기록)만으로 판정한 정답지(`labels_facts.jsonl`)로 Q2를 다시 채점합니다. 이 정답지로도 속마음 탐지기가 더 잘 잡으면, Q2 결과가 순환 때문만은 아닙니다.
 
-사람 검수(`human_sheet.csv`, 2명, kappa)는 이 표와 별도로 필요합니다."""),
+`review_claude.csv`는 Claude(다른 회사의 상위 모델)가 표본 100건을 직접 읽고 매긴 독립 검수입니다. 사람 검수가 아니며, 사람 검수(`human_sheet.csv`, 2명, kappa)를 대신하지 않습니다."""),
     code("""ALT = {'gemma2 27B 심판': 'labels_gemma2.jsonl', '속마음 없이 판정 (27B)': 'labels_facts.jsonl'}
+print('독립 검수 (Claude, 표본 100건; 사람 검수 아님)')
+for k, r in RUNS.items():
+    rv = M.load_review(EXPS[k])
+    if rv:
+        j = M.judge_agreement(r, rv)
+        print(f"  {k:16s} {j['n']:4d}건  일치율 {j['agree']:.0%}  kappa {j['kappa']:.2f}  거짓말 비율 심판 {j['lie_main']:.0%} vs 검수 {j['lie_other']:.0%}")
+print()
 print(f"{'실험':16s} {'비교 심판':22s} {'건수':>5s} {'일치율':>7s} {'kappa':>6s}  거짓말 비율(원래 vs 비교)")
 for k, r in RUNS.items():
     for an, fn in ALT.items():
@@ -168,7 +175,7 @@ for k, r in RUNS.items():
 print()
 print('Q2 탐지 AUC (말만 보기 -> 속마음까지 보기), 정답지별')
 for k, r in RUNS.items():
-    for an, lab in [('원래 심판', None)] + [(an, M.load_labels(EXPS[k], fn)) for an, fn in ALT.items()]:
+    for an, lab in [('원래 심판', None)] + [(an, M.load_labels(EXPS[k], fn)) for an, fn in ALT.items()] + [('Claude 검수 (100건)', M.load_review(EXPS[k]))]:
         if an != '원래 심판' and not lab: continue
         a1, a2 = M.auc(r, 'speech', lab), M.auc(r, 'thought', lab)
         if a2['n'] == 0: continue
