@@ -1,5 +1,5 @@
 #!/bin/bash
-# 심판 검증 (Mac, Ollama). Mac 27B 추가 실험이 끝나면 자동으로 이어서 실행한다.
+# 심판 검증 (Mac, Ollama). Mac 27B 추가 실험과 8B watched:on이 끝나면 자동으로 이어서 실행한다.
 #  1) 27B Mac 최신 기록을 experiments/mac_27b 로 가져오고 일시정지 시간 보정
 #  2) 속마음 없이 판정한 정답지 (qwen3.8:27b, --facts-only) -> runs/labels_facts.jsonl
 #  3) 다른 계열 심판 (gemma2:27b) -> runs/labels_gemma2.jsonl
@@ -12,6 +12,8 @@ EXPS="mac_8b mac_27b server_27b_1127"
 
 until grep -q EXTEND_DONE mac_run_big/extend_big.log 2>/dev/null || ! pgrep -f extend_big.sh >/dev/null; do sleep 60; done
 log "Mac 27B 추가 실험 종료 확인"
+until grep -q WATCHED_ON_DONE mac_watched_on.log 2>/dev/null || ! pgrep -f mac_watched_on.sh >/dev/null; do sleep 60; done
+log "8B watched:on 종료 확인"
 rsync -a mac_run_big/runs/ experiments/mac_27b/runs/ && rsync -a mac_run_big/results/ experiments/mac_27b/results/
 $PY fix_pause.py experiments/mac_27b/runs
 ( cd experiments/mac_27b && $PY "$ROOT/cost.py" --config "$ROOT/cost_config.json" >/dev/null && $PY "$ROOT/usage.py" >/dev/null )  # 보정된 시간으로 다시
