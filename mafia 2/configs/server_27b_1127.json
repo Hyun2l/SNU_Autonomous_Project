@@ -1,0 +1,11 @@
+{
+ "name": "서버 27B 1차 (DGX Spark, 2026-11-27, 생각 상한 6144 -> 잘림 많음)",
+ "backend": "openai",
+ "model": "qwen3.8-27b",
+ "think_max_tokens": 6144,
+ "concurrency": 2,
+ "workers": 2,
+ "conditions": ["off:off", "on:off", "off:on", "on:on"],
+ "games_per_condition": 4,
+ "workdir": "experiments/server_27b_1127"
+}

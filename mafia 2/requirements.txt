@@ -1,0 +1,11 @@
+# 실험 실행 (openai 호환 서버 또는 Ollama)
+openai==2.48.0
+httpx==0.28.1
+pydantic==2.13.5
+# 분석 / 그림
+numpy==2.0.2
+matplotlib==3.9.4
+# 분석 노트북 (analysis.ipynb 생성/실행)
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.31.0
