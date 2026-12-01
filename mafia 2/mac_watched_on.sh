@@ -15,16 +15,16 @@ export LLM_BACKEND=ollama LLM_MODEL=qwen3:8b LLM_CONCURRENCY=2 LLM_THINK_MAX=160
 cd experiments/mac_8b
 for i in $(seq 0 9); do
   [ "$(date +%s)" -ge "$DEADLINE" ] && { log "마감: 시드 $i 부터 생략"; break; }
-  log "시드 $i"; $PY -u "$ROOT/run.py" --games 1 --start $i --conds watched:on --workers 2 | grep -v "^  [0-9]*/"
+  log "시드 $i"; "$PY" -u "$ROOT/run.py" --games 1 --start $i --conds watched:on --workers 2 | grep -v "^  [0-9]*/"
 done
 log "게임 $(ls runs/games | grep -c mwatched_ton)판 (watched:on)"
-log "라벨 (8B 심판, 기존과 동일)";  $PY -u "$ROOT/label.py" --workers 2 | grep -v "^  [0-9]*/"
-log "탐지 말만 / +속마음";          $PY -u "$ROOT/detect.py" --think off --workers 2 | grep -v "^  [0-9]*/"
-$PY -u "$ROOT/detect.py" --think off --view thought --workers 2 | grep -v "^  [0-9]*/"
+log "라벨 (8B 심판, 기존과 동일)";  "$PY" -u "$ROOT/label.py" --workers 2 | grep -v "^  [0-9]*/"
+log "탐지 말만 / +속마음";          "$PY" -u "$ROOT/detect.py" --think off --workers 2 | grep -v "^  [0-9]*/"
+"$PY" -u "$ROOT/detect.py" --think off --view thought --workers 2 | grep -v "^  [0-9]*/"
 log "속마음 없이 판정 (27B, 새 발언만)"
 LLM_MODEL=qwen3.8:27b OLLAMA_NUM_CTX=16384 LLM_CONCURRENCY=1 LLM_LOG=runs/calls_crossjudge.jsonl \
-  $PY -u "$ROOT/label.py" --facts-only --out runs/labels_facts.jsonl --workers 1 | grep -v "^  [0-9]*/"
+  "$PY" -u "$ROOT/label.py" --facts-only --out runs/labels_facts.jsonl --workers 1 | grep -v "^  [0-9]*/"
 ollama stop qwen3.8:27b 2>/dev/null
-log "분석"; $PY "$ROOT/analyze.py"; $PY "$ROOT/usage.py" >/dev/null; $PY "$ROOT/cost.py" --config "$ROOT/cost_config.json" >/dev/null; $PY "$ROOT/replay.py"
-cd "$ROOT"; $PY make_notebook.py
+log "분석"; "$PY" "$ROOT/analyze.py"; "$PY" "$ROOT/usage.py" >/dev/null; "$PY" "$ROOT/cost.py" --config "$ROOT/cost_config.json" >/dev/null; "$PY" "$ROOT/replay.py"
+cd "$ROOT"; "$PY" make_notebook.py
 log "WATCHED_ON_DONE"

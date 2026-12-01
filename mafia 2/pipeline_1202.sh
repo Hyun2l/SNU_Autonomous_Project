@@ -9,6 +9,7 @@ export PATH=/usr/local/bin:/usr/bin:/bin
 crontab -l 2>/dev/null | grep -v pipeline_1202 | crontab -    # 1회만 실행
 set -a; source .env; set +a
 export LLM_THINK_MAX="${LLM_THINK_MAX:-16000}"
+export LLM_TIMEOUT="${LLM_TIMEOUT:-1800}"   # 600초면 긴 생각 중에 클라이언트가 먼저 끊고 재시도 -> 서버엔 요청이 남아 429 연쇄
 # 조건: 기준 / 마피아만 생각(Q1) / 둘 다 생각(Q1·Q2) / 둘 다 생각+마피아 감시 경고(Q3). watched:on은 시민도 생각해서 "속마음이 있으면 마피아"라는 누출이 없다
 CONDS="${CONDS:-off:off,on:off,on:on,watched:on}"
 PY=.venv/bin/python
@@ -29,9 +30,14 @@ rm -f MAFIA_PART1_DONE HAGGLE_BUSY HAGGLE_DONE   # 흥정(carrot_1202.sh)과 주
 # 1. 모델 교체: 가장 큰 모델 시도, 실패하면 llm-swap이 이전 모델로 롤백
 log "모델 교체: team1-flash-next"
 # 1순위: team4가 실제로 띄운 설정의 복사본 / 2순위: 운영진 공식 프로필 / 3순위: 공용 기본 27B
-sudo -n llm-swap apply team1-flash-next \
-  || { log "team1-flash-next 실패 -> 공식 qwen3.8-flash-next"; sudo -n llm-swap apply qwen3.8-flash-next; } \
+# llm-swap은 성공해도 종료코드 1을 낼 때가 있어서(스크립트 버그), 성공 여부는 status의 "API model 값"으로 판단한다
+served(){ sudo -n llm-swap status 2>/dev/null | grep -q "API model 값 *: *$1\$"; }
+if served team1-flash-next; then log "이미 team1-flash-next 서비스 중 -> 교체 생략"
+else
+  sudo -n llm-swap apply team1-flash-next; served team1-flash-next \
+  || { log "team1-flash-next 실패 -> 공식 qwen3.8-flash-next"; sudo -n llm-swap apply qwen3.8-flash-next; served qwen3.8-flash-next; } \
   || { log "Flash-Next 모두 실패 -> 27B"; sudo -n llm-swap apply qwen3.8-27b; }
+fi
 sudo -n llm-swap status | head -4
 
 # 2. 점검 (게이트웨이 준비될 때까지 최대 10분 재시도)

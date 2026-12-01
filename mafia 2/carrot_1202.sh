@@ -20,6 +20,9 @@ log "마피아 1부 종료(MAFIA_PART1_DONE) 또는 18:00까지 대기"
 until [ -f "$M/MAFIA_PART1_DONE" ] || [ "$(left "$(date +%F) 18:00")" -le 0 ]; do sleep 60; done
 touch "$M/HAGGLE_BUSY"
 trap 'rm -f "$M/HAGGLE_BUSY"; date "+%F %T" > "$M/HAGGLE_DONE"; log "HAGGLE_DONE (마피아 재개)"' EXIT
+# 서버에 지금 떠 있는 모델 이름을 그대로 쓴다 (.env 의 LLM_MODEL 은 비어 있을 수 있음)
+LLM_MODEL=$($PY -c "import os,openai;print(openai.OpenAI(base_url=os.environ['LLM_BASE_URL'],api_key=os.environ['LLM_API_KEY']).models.list().data[0].id)" 2>/dev/null)
+[ -n "$LLM_MODEL" ] || { log "서버 모델 이름 확인 실패 -> 흥정 중단"; exit 1; }
 log "흥정 시작: 모델 $LLM_MODEL"
 
 key(){ printf '%s\n' "$LLM_API_KEY"; }   # bash 내장 printf라 프로세스 목록에 키가 보이지 않음

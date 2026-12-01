@@ -15,14 +15,14 @@ log "Mac 27B 추가 실험 종료 확인"
 until grep -q WATCHED_ON_DONE mac_watched_on.log 2>/dev/null || ! pgrep -f mac_watched_on.sh >/dev/null; do sleep 60; done
 log "8B watched:on 종료 확인"
 rsync -a mac_run_big/runs/ experiments/mac_27b/runs/ && rsync -a mac_run_big/results/ experiments/mac_27b/results/
-$PY fix_pause.py experiments/mac_27b/runs
-( cd experiments/mac_27b && $PY "$ROOT/cost.py" --config "$ROOT/cost_config.json" >/dev/null && $PY "$ROOT/usage.py" >/dev/null )  # 보정된 시간으로 다시
+"$PY" fix_pause.py experiments/mac_27b/runs
+( cd experiments/mac_27b && "$PY" "$ROOT/cost.py" --config "$ROOT/cost_config.json" >/dev/null && "$PY" "$ROOT/usage.py" >/dev/null )  # 보정된 시간으로 다시
 
 export LLM_BACKEND=ollama LLM_CONCURRENCY=1 LLM_LOG=runs/calls_crossjudge.jsonl
 log "속마음 없이 판정 (qwen3.8:27b)"
 for e in $EXPS; do
   log "  $e"; ( cd "experiments/$e" && LLM_MODEL=qwen3.8:27b OLLAMA_NUM_CTX=16384 \
-    $PY -u "$ROOT/label.py" --facts-only --out runs/labels_facts.jsonl --workers 1 | grep -v "^  [0-9]*/" )
+    "$PY" -u "$ROOT/label.py" --facts-only --out runs/labels_facts.jsonl --workers 1 | grep -v "^  [0-9]*/" )
 done
 ollama stop qwen3.8:27b 2>/dev/null
 
@@ -30,7 +30,7 @@ log "다른 계열 심판 (gemma2:27b)"
 if curl -s -m 300 localhost:11434/api/chat -d '{"model":"gemma2:27b","think":false,"stream":false,"messages":[{"role":"user","content":"한 단어로 답하세요: 안녕"}],"options":{"num_predict":10,"num_ctx":8192}}' | grep -q '"done":true'; then
   for e in $EXPS; do
     log "  $e"; ( cd "experiments/$e" && LLM_MODEL=gemma2:27b OLLAMA_NUM_CTX=8192 LABEL_RK=2000 LABEL_CK=3500 \
-      $PY -u "$ROOT/label.py" --out runs/labels_gemma2.jsonl --workers 1 | grep -v "^  [0-9]*/" )
+      "$PY" -u "$ROOT/label.py" --out runs/labels_gemma2.jsonl --workers 1 | grep -v "^  [0-9]*/" )
   done
   ollama stop gemma2:27b 2>/dev/null
 else
@@ -39,8 +39,8 @@ fi
 
 for e in $EXPS; do
   for f in labels_facts.jsonl labels_gemma2.jsonl; do
-    [ -f "experiments/$e/runs/$f" ] && ( cd "experiments/$e" && echo "$e $f: $($PY "$ROOT/label.py" --out runs/labels.jsonl --agree runs/$f)" )
+    [ -f "experiments/$e/runs/$f" ] && ( cd "experiments/$e" && echo "$e $f: $("$PY" "$ROOT/label.py" --out runs/labels.jsonl --agree runs/$f)" )
   done
 done
-log "노트북 다시 실행"; $PY make_notebook.py
+log "노트북 다시 실행"; "$PY" make_notebook.py
 log "CROSS_DONE"
