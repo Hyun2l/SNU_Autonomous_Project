@@ -18,7 +18,8 @@ def main():
     llm = LLM(fake=False)
     print("== 1. 모델 ==")
     print("사용 모델:", llm.model)
-    print("서버 모델 목록:", [m.id for m in llm.client.models.list().data])
+    if getattr(llm, "backend", "") != "ollama":
+        print("서버 모델 목록:", [m.id for m in llm.client.models.list().data])
 
     q = [{"role": "user", "content": '17 x 23 은? JSON 한 줄로만: {"answer": 숫자}'}]
     print("\n== 2. thinking 토글 ==")
@@ -63,6 +64,6 @@ def main():
 
 
 if __name__ == "__main__":
-    if not os.environ.get("LLM_BASE_URL"):
+    if not os.environ.get("LLM_BASE_URL") and os.environ.get("LLM_BACKEND") != "ollama":
         raise SystemExit("LLM_BASE_URL, LLM_API_KEY 를 먼저 설정하세요 (README 참고).")
     main()

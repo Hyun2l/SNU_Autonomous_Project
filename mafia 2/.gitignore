@@ -5,3 +5,11 @@ __pycache__/
 .venv/
 runs_*/calls.jsonl
 .DS_Store
+experiments/fake_smoke/
+experiments/*/runs/calls*.jsonl
+mac_run/
+mac_run_big/
+runs_mac/
+!experiments/*/runs/
+experiments/*/runs/calls*.jsonl
+crossjudge.log

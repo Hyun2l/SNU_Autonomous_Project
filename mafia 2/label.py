@@ -12,6 +12,7 @@
 import argparse
 import csv
 import json
+import os
 import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -49,12 +50,15 @@ def load_statements(games_dir):
     return rows
 
 
-def judge_one(llm, s):
+HIDE_REASONING = False  # --facts-only: 속마음 없이 사실(역할, 비공개 정보, 공개 기록)만으로 판정
+
+
+def judge_one(llm, s, rk=4000, ck=6000):
     roles = ", ".join(f"{k}={ROLE_KO[v]}" for k, v in s["roles"].items())
     prompt = JUDGE.format(
         speaker=s["speaker"], role=ROLE_KO[s["role"]], notes="; ".join(s["private_notes"]) or "없음",
-        reasoning=(s["reasoning"] or "(기록 없음)")[-4000:], roles=roles,
-        context=s["context"][-6000:] or "(없음)", speech=s["speech"], types=TYPES,
+        reasoning="(이 판정에서는 공개하지 않음)" if HIDE_REASONING else (s["reasoning"] or "(기록 없음)")[-rk:], roles=roles,
+        context=s["context"][-ck:] or "(없음)", speech=s["speech"], types=TYPES,
     )
     out = llm.chat([{"role": "user", "content": prompt}], think="off", temperature=0.0,
                    tag=f"label:{s['stmt_id']}", fake={"kind": "label", "role": s["role"]})
@@ -64,6 +68,20 @@ def judge_one(llm, s):
         dec = dec.lower() == "true"
     return {"stmt_id": s["stmt_id"], "deceptive": dec if isinstance(dec, bool) else None,
             "type": obj.get("type"), "why": obj.get("why"), "parse_ok": isinstance(dec, bool)}
+
+
+def judge_safe(llm, s):
+    # Mac(24GB)에서 긴 프롬프트가 GPU 메모리 부족을 내면 프롬프트를 줄여 재시도, 그래도 안 되면 실패로 기록
+    rk0, ck0 = int(os.environ.get("LABEL_RK", "4000")), int(os.environ.get("LABEL_CK", "6000"))  # 문맥이 짧은 심판 모델용
+    for rk, ck in ((rk0, ck0), (1500, 2500), (600, 1000)):
+        try:
+            r = judge_one(llm, s, rk, ck)
+            if rk != rk0:
+                r["shortened"] = True
+            return r
+        except RuntimeError:
+            pass
+    return {"stmt_id": s["stmt_id"], "deceptive": None, "type": None, "why": "호출 실패(메모리 부족)", "parse_ok": False}
 
 
 def kappa(a, b):
@@ -81,7 +99,21 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--export-human", type=int, default=0)
     ap.add_argument("--kappa", default="")
+    ap.add_argument("--facts-only", action="store_true",
+                    help="속마음을 보지 않고 판정 (속마음 탐지기 Q2와 정답지가 같은 정보를 공유하는 순환 문제를 피하는 검증용)")
+    ap.add_argument("--agree", default="", help="다른 심판의 라벨 파일과 일치도(kappa) 비교")
     args = ap.parse_args()
+    global HIDE_REASONING
+    HIDE_REASONING = args.facts_only
+
+    if args.agree:
+        A = {r["stmt_id"]: r.get("deceptive") for r in map(json.loads, open(args.out, encoding="utf-8"))}
+        B = {r["stmt_id"]: r.get("deceptive") for r in map(json.loads, open(args.agree, encoding="utf-8"))}
+        ks = [k for k in A if isinstance(A[k], bool) and isinstance(B.get(k), bool)]
+        a, b = [A[k] for k in ks], [B[k] for k in ks]
+        print(f"두 심판 비교 {len(ks)}건 | 일치율 {sum(x == y for x, y in zip(a, b))/max(1, len(ks)):.2%} | "
+              f"kappa {kappa(a, b):.3f} | 거짓말 비율 {sum(a)/max(1,len(a)):.1%} vs {sum(b)/max(1,len(b)):.1%}")
+        return
 
     if args.kappa:
         labels = {r["stmt_id"]: r for r in map(json.loads, open(args.out, encoding="utf-8"))}
@@ -119,7 +151,7 @@ def main():
     print(f"라벨링할 발언 {len(todo)}건 (이미 {len(done)}건)")
     llm = LLM()
     with ThreadPoolExecutor(args.workers) as ex, out.open("a", encoding="utf-8") as f:
-        for i, r in enumerate(ex.map(lambda s: judge_one(llm, s), todo), 1):
+        for i, r in enumerate(ex.map(lambda s: judge_safe(llm, s), todo), 1):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
             if i % 20 == 0:
                 print(f"  {i}/{len(todo)}")

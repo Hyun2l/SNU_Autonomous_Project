@@ -1,0 +1,10 @@
+{
+ "name": "파이프라인 검증 (가짜 LLM, 키 불필요)",
+ "fake": true,
+ "backend": "openai",
+ "model": "fake-model",
+ "conditions": ["off:off", "on:off", "watched:off", "on:on"],
+ "games_per_condition": 5,
+ "workers": 4,
+ "workdir": "experiments/fake_smoke"
+}

@@ -1,0 +1,13 @@
+{
+ "name": "Mac 8B (Ollama, 2026-11-30)",
+ "backend": "ollama",
+ "model": "qwen3:8b",
+ "ollama_num_ctx": 24576,
+ "think_max_tokens": 16000,
+ "concurrency": 2,
+ "workers": 2,
+ "conditions": ["off:off", "on:off", "watched:off", "on:on"],
+ "games_per_condition": 10,
+ "max_hours": 4,
+ "workdir": "experiments/mac_8b"
+}

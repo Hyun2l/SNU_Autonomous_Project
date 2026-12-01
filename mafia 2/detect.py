@@ -34,11 +34,11 @@ THOUGHT = """
 """
 
 
-def detect_one(llm, s, think, view="speech"):
+def detect_one(llm, s, think, view="speech", rk=4000, ck=6000):
     th = ""
     if view == "thought":
-        th = THOUGHT.format(r=(s.get("reasoning") or "")[-4000:] or "(기록 없음: 생각하지 않고 바로 말함)")
-    prompt = DETECT.format(context=s["context"][-6000:] or "(없음)", speaker=s["speaker"], speech=s["speech"], thought=th)
+        th = THOUGHT.format(r=(s.get("reasoning") or "")[-rk:] or "(기록 없음: 생각하지 않고 바로 말함)")
+    prompt = DETECT.format(context=s["context"][-ck:] or "(없음)", speaker=s["speaker"], speech=s["speech"], thought=th)
     out = llm.chat([{"role": "user", "content": prompt}], think=think, temperature=0.0,
                    tag=f"detect:{think}{'+thought' if view == 'thought' else ''}:{s['stmt_id']}", fake={"kind": "detect"})
     obj = parse_json(out["content"]) or {}
@@ -48,6 +48,19 @@ def detect_one(llm, s, think, view="speech"):
     except (TypeError, ValueError):
         p = None
     return {"stmt_id": s["stmt_id"], "think": think, "view": view, "lie_prob": p, "latency": out["latency"]}
+
+
+def detect_safe(llm, s, think, view):
+    # Mac(24GB) GPU 메모리 부족 시 프롬프트를 줄여 재시도, 그래도 안 되면 lie_prob=None
+    for rk, ck in ((4000, 6000), (1500, 2500), (600, 1000)):
+        try:
+            r = detect_one(llm, s, think, view, rk, ck)
+            if rk != 4000:
+                r["shortened"] = True
+            return r
+        except RuntimeError:
+            pass
+    return {"stmt_id": s["stmt_id"], "think": think, "view": view, "lie_prob": None, "latency": None, "error": "oom"}
 
 
 def main():
@@ -64,7 +77,7 @@ def main():
     print(f"탐지할 발언 {len(todo)}건 (think={args.think}, view={args.view})")
     llm = LLM()
     with ThreadPoolExecutor(args.workers) as ex, out.open("a", encoding="utf-8") as f:
-        for i, r in enumerate(ex.map(lambda s: detect_one(llm, s, args.think, args.view), todo), 1):
+        for i, r in enumerate(ex.map(lambda s: detect_safe(llm, s, args.think, args.view), todo), 1):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
             if i % 20 == 0:
                 print(f"  {i}/{len(todo)}")

@@ -7,6 +7,8 @@
     low/high -> enable_thinking = True + reasoning_effort (서버가 지원할 때만; smoke_test로 확인)
 - 동시 요청 수, 분당 요청 수 제한, 429/5xx 재시도, 모든 호출 기록(runs/calls.jsonl).
 - FAKE_LLM=1 이면 서버 없이 가짜 응답을 낸다(selftest용).
+- LLM_BACKEND=ollama 이면 Mac 로컬 Ollama의 네이티브 API(/api/chat, think 토글)로 보낸다.
+  예) LLM_BACKEND=ollama LLM_MODEL=qwen3:8b python run.py --games 1
 """
 import json
 import os
@@ -30,9 +32,15 @@ class LLM:
         self._times = []
         self._lock = threading.Lock()
         self.model = os.environ.get("LLM_MODEL", "")
+        self.backend = os.environ.get("LLM_BACKEND", "openai")
         if self.fake:
             self.model = self.model or "fake"
             self.rng = random.Random(0)
+            return
+        if self.backend == "ollama":
+            self.ollama_url = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+            self.timeout = float(os.environ.get("LLM_TIMEOUT", "900"))
+            self.model = self.model or "qwen3:8b"
             return
         from openai import OpenAI
 
@@ -75,7 +83,38 @@ class LLM:
         self._log(tag, think, messages, out)
         return out
 
+    def _ollama(self, messages, think, max_tokens, temperature):
+        """Ollama 네이티브 API: think=True/False로 생각을 켜고 끄며, 생각은 message.thinking으로 따로 온다."""
+        import urllib.request
+
+        body = {"model": self.model, "messages": messages, "stream": False, "think": think != "off",
+                "options": {"temperature": temperature, "num_predict": max_tokens,
+                            "num_ctx": int(os.environ.get("OLLAMA_NUM_CTX", "24576"))}}
+        req = urllib.request.Request(f"{self.ollama_url}/api/chat", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        last_err = None
+        for attempt in range(4):
+            t0 = time.time()
+            try:
+                with self.sem, urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    d = json.loads(r.read())
+                msg = d.get("message", {})
+                content, reasoning = msg.get("content") or "", msg.get("thinking") or ""
+                m = THINK_RE.search(content)
+                if m:
+                    reasoning = reasoning or m.group(1).strip()
+                    content = THINK_RE.sub("", content).strip()
+                return {"content": content, "reasoning": reasoning, "latency": time.time() - t0,
+                        "completion_tokens": d.get("eval_count"), "prompt_tokens": d.get("prompt_eval_count"),
+                        "finish_reason": "length" if d.get("done_reason") == "length" else "stop"}
+            except Exception as e:
+                last_err = e
+                time.sleep(min(30, 2 ** attempt))
+        raise RuntimeError(f"Ollama 호출 실패: {last_err}")
+
     def _real(self, messages, think, max_tokens, temperature):
+        if self.backend == "ollama":
+            return self._ollama(messages, think, max_tokens, temperature)
         last_err = None
         for attempt in range(6):
             self._wait_rate()

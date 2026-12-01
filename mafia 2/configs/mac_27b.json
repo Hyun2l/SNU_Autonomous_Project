@@ -1,0 +1,13 @@
+{
+ "name": "Mac 27B (Ollama, 2026-11-30 ~ 12-01)",
+ "backend": "ollama",
+ "model": "qwen3.8:27b",
+ "ollama_num_ctx": 16384,
+ "think_max_tokens": 10000,
+ "concurrency": 1,
+ "workers": 1,
+ "conditions": ["off:off", "on:off", "watched:off", "on:on"],
+ "games_per_condition": 20,
+ "max_hours": 6,
+ "workdir": "experiments/mac_27b"
+}

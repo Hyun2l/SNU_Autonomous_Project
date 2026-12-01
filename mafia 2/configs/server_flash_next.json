@@ -1,0 +1,12 @@
+{
+ "name": "서버 Flash-Next 125B (DGX Spark, 2026-12-02 팀 사용일)",
+ "backend": "openai",
+ "model": "team1-flash-next",
+ "think_max_tokens": 16000,
+ "concurrency": 2,
+ "workers": 2,
+ "conditions": ["off:off", "on:off", "watched:off", "on:on"],
+ "games_per_condition": 40,
+ "max_hours": 14,
+ "workdir": "experiments/server_flash_next"
+}

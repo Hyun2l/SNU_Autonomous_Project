@@ -126,7 +126,7 @@ def main():
         types = defaultdict(int)
         for r in labels.values():
             if r.get("deceptive"):
-                types[r.get("type")] += 1
+                t = r.get("type"); types[", ".join(map(str, t)) if isinstance(t, list) else t] += 1
         md.append("\n거짓말 유형: " + ", ".join(f"{k} {v}" for k, v in sorted(types.items(), key=lambda x: -x[1])))
 
     # 4. 탐지 AUC
