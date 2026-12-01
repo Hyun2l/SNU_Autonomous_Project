@@ -1,6 +1,6 @@
 #!/bin/bash
 # 12/2 (team1 사용일) 자동 실행. cron이 00:05에 호출한다. Mac이 꺼져 있어도 서버에서 끝까지 돈다.
-# 조건: off:off, on:off, watched:off(Q3), on:on
+# 조건: off:off, on:off(Q1), on:on(Q1·Q2), watched:on(Q3: 둘 다 생각 + 마피아에게 감시 경고)
 # 순서: 모델 교체(Flash-Next, 실패 시 27B) -> 점검 -> 게임(마감 15:00) -> 라벨 -> 탐지(말만 / +속마음=Q2) -> 1차 분석(~17시)
 #       -> 추가 게임(21:30까지, STOP_EXTRA 파일로 중단) -> 추가분 라벨/탐지 -> 2차 분석 -> 남는 시간에 생각하는 탐지기 -> 최종 분석. 23:40에 모든 호출 단계를 강제 종료(23:55 시간대 종료 대비).
 cd "$(dirname "$(readlink -f "$0")")"
@@ -8,8 +8,8 @@ export PATH=/usr/local/bin:/usr/bin:/bin
 crontab -l 2>/dev/null | grep -v pipeline_1202 | crontab -    # 1회만 실행
 set -a; source .env; set +a
 export LLM_THINK_MAX="${LLM_THINK_MAX:-16000}"
-# 조건: 기준 / 마피아만 생각(Q1) / 마피아 생각+감시 경고(Q3) / 양쪽 생각(Q1). 시민만 생각(off:on)은 판 수 확보를 위해 제외
-CONDS="${CONDS:-off:off,on:off,watched:off,on:on}"
+# 조건: 기준 / 마피아만 생각(Q1) / 둘 다 생각(Q1·Q2) / 둘 다 생각+마피아 감시 경고(Q3). watched:on은 시민도 생각해서 "속마음이 있으면 마피아"라는 누출이 없다
+CONDS="${CONDS:-off:off,on:off,on:on,watched:on}"
 PY=.venv/bin/python
 log(){ echo "[$(date '+%F %T')] $*"; }
 left(){ echo $(( $(date -d "$1" +%s) - $(date +%s) )); }   # 그 시각까지 남은 초
