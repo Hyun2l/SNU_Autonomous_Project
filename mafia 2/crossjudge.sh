@@ -12,7 +12,7 @@ EXPS="mac_8b mac_27b server_27b_1127"
 
 until grep -q EXTEND_DONE mac_run_big/extend_big.log 2>/dev/null || ! pgrep -f extend_big.sh >/dev/null; do sleep 60; done
 log "Mac 27B 추가 실험 종료 확인"
-until grep -q WATCHED_ON_DONE mac_watched_on.log 2>/dev/null || ! pgrep -f mac_watched_on.sh >/dev/null; do sleep 60; done
+until grep -q WATCHED_ON_DONE mac_watched_on.log 2>/dev/null; do sleep 60; done
 log "8B watched:on 종료 확인"
 rsync -a mac_run_big/runs/ experiments/mac_27b/runs/ && rsync -a mac_run_big/results/ experiments/mac_27b/results/
 "$PY" fix_pause.py experiments/mac_27b/runs

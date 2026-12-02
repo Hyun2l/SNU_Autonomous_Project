@@ -13,7 +13,7 @@ ollama stop qwen3.8:27b 2>/dev/null; ollama stop gemma2:27b 2>/dev/null
 
 export LLM_BACKEND=ollama LLM_MODEL=qwen3:8b LLM_CONCURRENCY=2 LLM_THINK_MAX=16000 OLLAMA_NUM_CTX=24576
 cd experiments/mac_8b
-for i in $(seq 0 9); do
+for i in $(seq ${START:-0} 9); do
   [ "$(date +%s)" -ge "$DEADLINE" ] && { log "마감: 시드 $i 부터 생략"; break; }
   log "시드 $i"; "$PY" -u "$ROOT/run.py" --games 1 --start $i --conds watched:on --workers 2 | grep -v "^  [0-9]*/"
 done
