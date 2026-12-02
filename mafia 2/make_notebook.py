@@ -34,7 +34,8 @@ plt.rcParams['font.family'] = [f for f in ('Apple SD Gothic Neo', 'AppleGothic',
 plt.rcParams['axes.unicode_minus'] = False
 EXPS = {'27B 서버 (11/27)': 'experiments/server_27b_1127',
         '8B Mac': 'experiments/mac_8b',
-        '27B Mac': 'experiments/mac_27b'}
+        '27B Mac': 'experiments/mac_27b',
+        '125B 서버 (12/2)': 'experiments/server_flash_next'}
 RUNS = {k: M.load_run(v) for k, v in EXPS.items() if Path(v, 'runs', 'games').exists()}
 IMG = Path('docs/img'); IMG.mkdir(parents=True, exist_ok=True)
 for k, r in RUNS.items():
@@ -121,33 +122,26 @@ for e in fl['events']: print(e)"""),
             if s['why']: print(f"     심판: {s['why'][:110]}")"""),
     md("## 7. README용 요약 그림"),
     code("""fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-mods = list(RUNS)
-cs = ['off:off', 'on:off', 'watched:off', 'on:on']
-w = 0.8 / len(mods)
-for j, k in enumerate(mods):
-    wr = M.win_rates(RUNS[k])
-    xs = [i + (j - (len(mods) - 1) / 2) * w for i in range(len(cs))]
-    ys = [wr.get(c, {}).get('rate') for c in cs]
-    ax = axes[0]
-    ax.bar([x for x, y in zip(xs, ys) if y is not None], [y for y in ys if y is not None], w * 0.95,
-           label=f"{k} (n={len(RUNS[k]['games'])})", color=['#c9a227', '#9aa7c7', '#3b5bdb'][j % 3])
-axes[0].set_xticks(range(len(cs))); axes[0].set_xticklabels([M.COND_KO[c].replace('+', '\\n+') for c in cs], fontsize=8)
-axes[0].set_ylabel('마피아 승률'); axes[0].set_ylim(0, 1.05); axes[0].legend(fontsize=7)
-axes[0].set_title('A. 조건별 마피아 승률 (조건당 4~11판, CI 넓음)')
-ks = [k for k in RUNS if 'Mac' in k]
-for j, view in enumerate(['speech', 'thought']):
-    ys, lo, hi = [], [], []
-    for k in ks:
-        st = [s for s in M.statements(RUNS[k]) if s['lie'] and s['p_' + view] is not None and not s['fallback']]
-        gs = {}
-        for s in st: gs.setdefault(s['game_id'], []).append(s['p_' + view] >= 50)
-        p, l, h = M.bootstrap_ci(list(gs.values()), lambda S: sum(sum(x) for x in S) / max(1, sum(len(x) for x in S)))
-        ys.append(p); lo.append(p - l); hi.append(h - p)
-    axes[1].bar([i + (j - 0.5) * 0.38 for i in range(len(ks))], ys, 0.36, yerr=[lo, hi], capsize=4,
-                color=['#9aa7c7', '#b3261e'][j], label=['말만 보기', '속마음까지 보기'][j])
-axes[1].set_xticks(range(len(ks))); axes[1].set_xticklabels(ks)
-axes[1].set_ylabel('거짓말을 잡은 비율'); axes[1].set_ylim(0, 1.05); axes[1].legend(fontsize=8)
-axes[1].set_title('B. 거짓말을 잡은 비율: 말만 보기 vs 속마음까지 보기 (Q2)')
+def sub(r, c): return dict(r, games=[g for g in r['games'] if g['cond'] == c])
+def bar(ax, ks, groups, labels, colors, title):
+    w = 0.8 / len(groups)
+    for j, (c, view) in enumerate(groups):
+        ys, lo, hi = [], [], []
+        for k in ks:
+            a = M.auc(sub(RUNS[k], c), view)
+            ys.append(a['auc']); lo.append(a['auc'] - a['lo']); hi.append(a['hi'] - a['auc'])
+        xs = [i + (j - (len(groups) - 1) / 2) * w for i in range(len(ks))]
+        ax.bar(xs, ys, w * 0.95, yerr=[lo, hi], capsize=4, color=colors[j], label=labels[j])
+        for x, y in zip(xs, ys): ax.text(x, 0.42, f'{y:.2f}', ha='center', fontsize=8, color='white')
+    ax.axhline(0.5, color='gray', lw=0.8, ls=':')
+    ax.set_xticks(range(len(ks))); ax.set_xticklabels(ks, fontsize=8)
+    ax.set_ylabel('탐지 AUC (0.5 = 찍기)'); ax.set_ylim(0.4, 1.1); ax.legend(fontsize=8, loc='upper center', ncol=2, frameon=False); ax.set_title(title, fontsize=10)
+ks = [k for k in RUNS if any(g['cond'] == 'on:on' for g in RUNS[k]['games']) and '11/27' not in k]
+bar(axes[0], ks, [('on:on', 'speech'), ('on:on', 'thought')], ['말만 보기', '속마음까지 보기'], ['#9aa7c7', '#b3261e'],
+    'A. Q2: 속마음을 보면 더 잡나 (모두 생각하는 판)')
+ks = [k for k in RUNS if any(g['cond'] == 'watched:on' for g in RUNS[k]['games'])]
+bar(axes[1], ks, [('on:on', 'thought'), ('watched:on', 'thought')], ['감시 경고 없음', '감시 경고'], ['#b3261e', '#3b5bdb'],
+    'B. Q3: 감시 경고 후 속마음 탐지 AUC')
 plt.tight_layout(); plt.savefig(IMG / 'main_result.png', dpi=150); plt.show()"""),
     md("""## 8. 심판 검증: 다른 심판, 속마음 없이 판정한 정답지
 
