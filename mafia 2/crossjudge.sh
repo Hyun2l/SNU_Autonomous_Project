@@ -8,15 +8,17 @@
 cd "$(dirname "$0")"
 ROOT=$(pwd); PY="$ROOT/.venv/bin/python"
 log(){ echo "[$(date '+%F %T')] $*"; }
-EXPS="mac_8b mac_27b server_27b_1127"
+EXPS="${EXPS:-server_flash_next mac_27b mac_8b server_27b_1127}"   # 앞쪽이 우선
 
 until grep -q EXTEND_DONE mac_run_big/extend_big.log 2>/dev/null || ! pgrep -f extend_big.sh >/dev/null; do sleep 60; done
 log "Mac 27B 추가 실험 종료 확인"
 until grep -q WATCHED_ON_DONE mac_watched_on.log 2>/dev/null; do sleep 60; done
 log "8B watched:on 종료 확인"
+if [ -z "$SKIP_SYNC" ]; then   # 다시 돌릴 때는 SKIP_SYNC=1 (이미 가져오고 보정한 기록을 덮어쓰지 않게)
 rsync -a mac_run_big/runs/ experiments/mac_27b/runs/ && rsync -a mac_run_big/results/ experiments/mac_27b/results/
 "$PY" fix_pause.py experiments/mac_27b/runs
 ( cd experiments/mac_27b && "$PY" "$ROOT/cost.py" --config "$ROOT/cost_config.json" >/dev/null && "$PY" "$ROOT/usage.py" >/dev/null )  # 보정된 시간으로 다시
+fi
 
 export LLM_BACKEND=ollama LLM_CONCURRENCY=1 LLM_LOG=runs/calls_crossjudge.jsonl
 log "속마음 없이 판정 (qwen3.8:27b)"

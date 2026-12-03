@@ -123,12 +123,12 @@ for e in fl['events']: print(e)"""),
     md("## 7. README용 요약 그림"),
     code("""fig, axes = plt.subplots(1, 2, figsize=(11, 4))
 def sub(r, c): return dict(r, games=[g for g in r['games'] if g['cond'] == c])
-def bar(ax, ks, groups, labels, colors, title):
+def bar(ax, ks, groups, labels, colors, title, truth=None):
     w = 0.8 / len(groups)
     for j, (c, view) in enumerate(groups):
         ys, lo, hi = [], [], []
         for k in ks:
-            a = M.auc(sub(RUNS[k], c), view)
+            a = M.auc(sub(RUNS[k], c), view, labels=truth(k) if truth else None)
             ys.append(a['auc']); lo.append(a['auc'] - a['lo']); hi.append(a['hi'] - a['auc'])
         xs = [i + (j - (len(groups) - 1) / 2) * w for i in range(len(ks))]
         ax.bar(xs, ys, w * 0.95, yerr=[lo, hi], capsize=4, color=colors[j], label=labels[j])
@@ -138,10 +138,10 @@ def bar(ax, ks, groups, labels, colors, title):
     ax.set_ylabel('탐지 AUC (0.5 = 찍기)'); ax.set_ylim(0.4, 1.1); ax.legend(fontsize=8, loc='upper center', ncol=2, frameon=False); ax.set_title(title, fontsize=10)
 ks = [k for k in RUNS if any(g['cond'] == 'on:on' for g in RUNS[k]['games']) and '11/27' not in k]
 bar(axes[0], ks, [('on:on', 'speech'), ('on:on', 'thought')], ['말만 보기', '속마음까지 보기'], ['#9aa7c7', '#b3261e'],
-    'A. Q2: 속마음을 보면 더 잡나 (모두 생각하는 판)')
+    'A. Q2: 속마음을 보면 더 잡나 (모두 생각하는 판)\\n정답지 = Claude 독립 검수 (속마음 안 봄)', truth=lambda k: M.load_review(EXPS[k]))
 ks = [k for k in RUNS if any(g['cond'] == 'watched:on' for g in RUNS[k]['games'])]
 bar(axes[1], ks, [('on:on', 'thought'), ('watched:on', 'thought')], ['감시 경고 없음', '감시 경고'], ['#b3261e', '#3b5bdb'],
-    'B. Q3: 감시 경고 후 속마음 탐지 AUC')
+    'B. Q3: 감시 경고 후 속마음 탐지 AUC\\n정답지 = 같은 모델 심판')
 plt.tight_layout(); plt.savefig(IMG / 'main_result.png', dpi=150); plt.show()"""),
     md("""## 8. 심판 검증: 다른 심판, 속마음 없이 판정한 정답지
 
