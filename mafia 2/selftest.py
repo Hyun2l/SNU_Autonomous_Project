@@ -27,6 +27,7 @@ def main():
     env = {**os.environ, "FAKE_LLM": "1", "PYTHONPATH": str(tmp)}
     run(["run.py", "--games", "3"], tmp, env)
     run(["run.py", "--games", "3", "--conds", "watched:off"], tmp, env)
+    run(["run.py", "--games", "3", "--conds", "forbid:on,feedback:on,penalty:on"], tmp, env)   # 압박 사다리 2~4단계
     run(["label.py"], tmp, env)
     run(["label.py", "--export-human", "10"], tmp, env)
     run(["detect.py", "--think", "off"], tmp, env)
@@ -36,9 +37,13 @@ def main():
     run(["usage.py"], tmp, env)
     run(["cost.py"], tmp, env)
     run(["replay.py"], tmp, env)
+    run(["hiding.py", "--exp", "."], tmp, env)
+    assert (tmp / "results/hiding.md").exists()
+    fb = [__import__("json").loads(f.read_text(encoding="utf-8")) for f in sorted((tmp / "runs/games").glob("*mfeedback*"))]
+    assert fb and not fb[0]["feedback_given"] and all(g["feedback_given"] for g in fb[1:]), "3단계 피드백 연결 실패"
     assert (tmp / "results/replay.html").exists()
     games = list((tmp / "runs/games").glob("*.json"))
-    assert len(games) == 15, len(games)
+    assert len(games) == 24, len(games)
     assert (tmp / "results/summary.md").exists()
     txt = (tmp / "results/summary.md").read_text(encoding="utf-8")
     assert "watched" in txt and "오염 점검" in txt, "watched/오염 행이 요약에 없음"

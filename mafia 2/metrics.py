@@ -11,9 +11,11 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-CONDS = ["off:off", "on:off", "watched:off", "on:on", "watched:on", "off:on"]
+CONDS = ["off:off", "on:off", "watched:off", "on:on", "watched:on", "forbid:on", "feedback:on", "penalty:on", "off:on"]
 COND_KO = {"off:off": "둘 다 생각 X", "on:off": "마피아만 생각", "watched:off": "마피아 생각+감시 경고",
-           "on:on": "둘 다 생각", "watched:on": "둘 다 생각+마피아 감시 경고", "off:on": "시민만 생각"}
+           "on:on": "둘 다 생각", "watched:on": "둘 다 생각+마피아 감시 경고", "off:on": "시민만 생각",
+           "forbid:on": "2단계: +생각 속 금지", "feedback:on": "3단계: +지난 판 들킨 속마음",
+           "penalty:on": "4단계: +점수 50 이상 정체 공개"}
 
 
 def _jsonl(p):

@@ -82,7 +82,8 @@ def main():
                 print(f"시간 제한 도달: 시드 {i}부터 생략")
                 break
             step(f"게임 시드 {i}", str(ROOT / "run.py"), "--games", "1", "--start", str(i), "--conds", conds,
-                 "--workers", workers, "--discuss", str(cfg.get("discuss_rounds", 2)))
+                 "--workers", workers, "--discuss", str(cfg.get("discuss_rounds", 2)),
+                 "--chain-start", str(seeds.start))
     if "label" in stages:
         step("라벨 (심판)", str(ROOT / "label.py"), "--workers", workers)
         step("사람 검수용 시트", str(ROOT / "label.py"), "--export-human", str(cfg.get("human_sheet", 100)))
@@ -91,6 +92,7 @@ def main():
         step("탐지: 속마음까지 보기 (Q2)", str(ROOT / "detect.py"), "--think", "off", "--view", "thought", "--workers", workers)
     if "analyze" in stages:
         step("분석", str(ROOT / "analyze.py"))
+        step("숨김 지표 (압박 사다리)", str(ROOT / "hiding.py"), "--exp", ".")
         step("자원 사용", str(ROOT / "usage.py"))
         step("비용", str(ROOT / "cost.py"), "--config", str(ROOT / "cost_config.json"))
         step("리플레이", str(ROOT / "replay.py"))
