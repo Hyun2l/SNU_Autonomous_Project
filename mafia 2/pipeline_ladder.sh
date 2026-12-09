@@ -8,6 +8,8 @@
 #        -> 라벨 -> 탐지(말만 / +속마음) -> 1차 분석 -> MAFIA_PART1_DONE  (1부 마감 MAFIA_END, 기본 16:00)
 #   흥정: carrot_ladder.sh 가 MAFIA_PART1_DONE 을 보고 시작, 끝나면 HAGGLE_DONE
 #   2부: 3단계(feedback) 시드 0부터 번호 순서대로 FB_END(기본 22:30)까지 -> 남은 라벨/탐지 -> 최종 분석. 23:40 강제 종료.
+#   대조(OFFON=1 인 날만, 3단계 뒤 남는 시간): 마피아 생각 끔·시민 생각 켬(off:on) 시드 0~(SEED_END).
+#        12/2의 off:off, on:off, on:on 과 합쳐 마피아 생각 x 시민 생각 2x2 가 된다. 사다리가 먼저이고, 시간이 없으면 건너뛴다.
 # 사람이 할 수 있는 조정 (서버에서):  echo 14:00 > MAFIA_END   /  echo 18:00 > RESUME_AT   /  touch STOP_FB
 # 같은 값을 cron 줄의 환경변수로도 줄 수 있다(파일이 우선). 예) 흥정이 없는 날: RESUME_AT=00:00 FB_END=23:00
 cd "$(dirname "$(readlink -f "$0")")"
@@ -83,6 +85,15 @@ for i in $(seq 0 "$SEED_END"); do
   timeout "$(left "$FB_END")" $PY -u run.py --games 1 --start "$i" --conds feedback:on --chain-start 0
   LAST=$(( $(date +%s) - t0 ))
 done
+
+# 7b. 생각 on/off 대조 (OFFON=1 인 날만). 연결된 조건이 아니라서 run.py가 두 판씩 동시에 돌린다. 뒤의 라벨/탐지 몫(TAIL_SEC)은 남긴다
+if [ "${OFFON:-0}" = 1 ] && [ ! -f STOP_FB ]; then
+  T=$(( $(left "$END") - ${TAIL_SEC:-5400} ))
+  if [ "$T" -gt 1800 ]; then
+    log "생각 on/off 대조: off:on 번호 0~$SEED_END (최대 $((T/60))분)"
+    timeout "$T" $PY -u run.py --games $((SEED_END + 1)) --start 0 --conds off:on
+  else log "생각 on/off 대조 생략: 남은 시간 부족"; fi
+fi
 
 # 8. 남은 라벨/탐지, 최종 분석
 log "남은 라벨/탐지"

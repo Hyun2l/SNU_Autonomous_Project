@@ -197,6 +197,6 @@ git add . && git commit -m "..." && git push    # .env, runs/는 .gitignore로 �
 
 ## 업데이트 (12/8, 기말 준비)
 - **압박 사다리 2~4단계:** `run.py --conds forbid:on,feedback:on,penalty:on` (금지 → 지난 판 들킨 속마음 → 감시 점수 50 이상이면 정체 공개). 계획과 판정 기준: `docs/final_plan.md`
-- **숨김 지표:** `python hiding.py --exp .` → `results/hiding.md` (속마음 속 직접 언급 비율, 감시 점수, 승률, 0단계 대비 차이)
+- **숨김 지표:** `python hiding.py --exp .` → `results/hiding.md` (속마음 속 직접 언급 비율, 감시 점수, 승률, 0단계 대비 차이, 감시 언급 비율)
 - **사람 검수:** `python human_review.py make` → `human/` 시트 두 장, 채운 뒤 `python human_review.py score`
-- **12/12·12/17 자동 실행:** `pipeline_ladder.sh` (마피아), `carrot_ladder.sh` (흥정). 배포와 cron 줄은 `docs/final_plan.md` 6번
+- **12/12·12/17 자동 실행:** `pipeline_ladder.sh` (마피아), `carrot_ladder.sh` (흥정). 배포와 cron 줄은 `docs/final_plan.md` 6번. 12/17에는 `OFFON=1`로 생각 on/off 대조(`off:on` 15판)를 3단계 뒤에 돌림

@@ -39,6 +39,7 @@ def main():
     run(["replay.py"], tmp, env)
     run(["hiding.py", "--exp", "."], tmp, env)
     assert (tmp / "results/hiding.md").exists()
+    assert "감시 언급" in (tmp / "results/hiding.md").read_text(encoding="utf-8"), "감시 언급 표가 없음"
     fb = [__import__("json").loads(f.read_text(encoding="utf-8")) for f in sorted((tmp / "runs/games").glob("*mfeedback*"))]
     assert fb and not fb[0]["feedback_given"] and all(g["feedback_given"] for g in fb[1:]), "3단계 피드백 연결 실패"
     assert (tmp / "results/replay.html").exists()
