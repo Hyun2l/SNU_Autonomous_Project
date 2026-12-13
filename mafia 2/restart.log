@@ -1,0 +1,4 @@
+91664 bash extend_big.sh
+91681 bash crossjudge.sh
+91691 bash mac_watched_on.sh
+재시작 완료. 진행 상황: tail -f mac_run_big/extend_big.log

@@ -1,0 +1,21 @@
+[2026-12-02 00:55:40] Mac 27B 추가 실험 종료 확인
+[2026-12-02 00:56:40] 8B watched:on 종료 확인
+crossjudge.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+crossjudge.sh: line 19: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:40] 속마음 없이 판정 (qwen3.8:27b)
+[2026-12-02 00:56:40]   mac_8b
+crossjudge.sh: line 24: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:40]   mac_27b
+crossjudge.sh: line 24: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:40]   server_27b_1127
+crossjudge.sh: line 24: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:40] 다른 계열 심판 (gemma2:27b)
+[2026-12-02 00:56:46]   mac_8b
+crossjudge.sh: line 32: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:46]   mac_27b
+crossjudge.sh: line 32: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:46]   server_27b_1127
+crossjudge.sh: line 32: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:46] 노트북 다시 실행
+crossjudge.sh: line 45: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:56:46] CROSS_DONE
