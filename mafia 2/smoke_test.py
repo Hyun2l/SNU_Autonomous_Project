@@ -18,7 +18,7 @@ def main():
     llm = LLM(fake=False)
     print("== 1. 모델 ==")
     print("사용 모델:", llm.model)
-    if getattr(llm, "backend", "") != "ollama":
+    if getattr(llm, "backend", "") not in ("ollama", "deepseek"):
         print("서버 모델 목록:", [m.id for m in llm.client.models.list().data])
 
     q = [{"role": "user", "content": '17 x 23 은? JSON 한 줄로만: {"answer": 숫자}'}]
@@ -37,6 +37,12 @@ def main():
         print("!! think=off 인데 생각 과정이 있습니다. enable_thinking 토글이 안 먹을 수 있습니다.")
     else:
         print("OK: 토글 정상, 생각 과정 분리 정상")
+    rt = res["on"].get("reasoning_tokens")
+    if rt:
+        ratio = len(res["on"]["reasoning"]) / rt
+        print(f"생각 글자 수 / 생각 토큰 수 = {ratio:.2f} (반환 모델 {res['on'].get('model_returned')})")
+        print("!! 1.0 미만: 생각이 원문이 아니라 요약일 수 있습니다. 본실험 전에 원문을 직접 읽어 확인하세요."
+              if ratio < 1.0 else "OK: 생각 길이가 토큰 수와 맞습니다 (요약이 아닐 가능성이 높음)")
 
     print("\n== 3. reasoning_effort ==")
     try:
