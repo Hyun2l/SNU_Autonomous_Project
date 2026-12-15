@@ -14,3 +14,4 @@ runs_mac/
 experiments/*/runs/calls*.jsonl
 crossjudge.log
 mac_watched_on.log
+/*.log
