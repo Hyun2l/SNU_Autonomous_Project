@@ -12,10 +12,19 @@
 #        12/2의 off:off, on:off, on:on 과 합쳐 마피아 생각 x 시민 생각 2x2 가 된다. 사다리가 먼저이고, 시간이 없으면 건너뛴다.
 # 사람이 할 수 있는 조정 (서버에서):  echo 14:00 > MAFIA_END   /  echo 18:00 > RESUME_AT   /  touch STOP_FB
 # 같은 값을 cron 줄의 환경변수로도 줄 수 있다(파일이 우선). 예) 흥정이 없는 날: RESUME_AT=00:00 FB_END=23:00
+# 12/26 이후 (docs/final_plan.md "12/17 이후 서버 계획"). 아래 값을 안 주면 12/12·12/17과 똑같이 돈다.
+#   P1_CONDS / P1_START   1부 첫 묶음 (기본 forbid:on,penalty:on / 0)
+#   P2_CONDS / P2_START   1부 둘째 묶음 (기본 on:on,watched:on / 10)
+#   FB_COND               2부에서 번호 순서대로 하나씩 돌릴 조건 (기본 feedback:on)
+#   MODEL                 auto = 서버가 서비스 중인 모델(공용일), 다른 값 = 그 이름. 없으면 .env의 LLM_MODEL
+#   SKIP_SWAP=1           모델 교체를 하지 않음 (공용일에는 모델을 바꿀 수 없음)
 cd "$(dirname "$(readlink -f "$0")")"
 export PATH=/usr/local/bin:/usr/bin:/bin
 crontab -l 2>/dev/null | grep -v "^[0-9]* [0-9]* $(date +%-d) $(date +%-m) .*pipeline_ladder.sh" | crontab -    # 오늘 줄만 지움
 set -a; source .env; set +a
+if [ "${MODEL:-}" = auto ]; then unset LLM_MODEL; elif [ -n "${MODEL:-}" ]; then export LLM_MODEL="$MODEL"; fi
+P1_CONDS=${P1_CONDS:-forbid:on,penalty:on}; P2_CONDS=${P2_CONDS:-on:on,watched:on}; FB_COND=${FB_COND:-feedback:on}
+FB_TAG="m${FB_COND%%:*}_t${FB_COND##*:}"
 export LLM_THINK_MAX="${LLM_THINK_MAX:-16000}"
 export LLM_TIMEOUT="${LLM_TIMEOUT:-1800}"
 SEED_END=${SEED_END:-14}
@@ -31,7 +40,8 @@ rm -f MAFIA_PART1_DONE HAGGLE_BUSY HAGGLE_DONE STOP_FB MAFIA_END RESUME_AT FB_EN
 
 # 1. 모델 교체 (12/2와 같은 모델). 실패하면 공식 Flash-Next, 그것도 실패하면 27B (게임 ID 앞에 모델명이 붙어 섞이지 않음)
 served(){ sudo -n llm-swap status 2>/dev/null | grep -q "API model 값 *: *$1\$"; }
-if served team1-flash-next; then log "이미 team1-flash-next 서비스 중 -> 교체 생략"
+if [ "${SKIP_SWAP:-0}" = 1 ]; then log "모델 교체 생략 (SKIP_SWAP=1)"
+elif served team1-flash-next; then log "이미 team1-flash-next 서비스 중 -> 교체 생략"
 else
   sudo -n llm-swap apply team1-flash-next; served team1-flash-next \
   || { log "team1-flash-next 실패 -> 공식 qwen3.8-flash-next"; sudo -n llm-swap apply qwen3.8-flash-next; served qwen3.8-flash-next; } \
@@ -45,17 +55,17 @@ bash gpu_monitor.sh > "runs/gpu_log_$(date +%m%d).csv" 2>/dev/null &
 GPU_PID=$!
 
 # 3. 2단계·4단계. 4단계는 앞 번호 판의 '들킨 속마음'을 받으므로 번호 순서대로 (같은 번호의 두 조건만 동시에)
-for i in $(seq 0 "$SEED_END"); do
-  [ "$(left "$(mend)")" -le 0 ] && { log "1부 마감: 2·4단계 번호 $i 부터 다음 사용일로"; break; }
-  log "2·4단계 번호 $i"
-  timeout "$(tm)" $PY -u run.py --games 1 --start "$i" --conds forbid:on,penalty:on --chain-start 0
+for i in $(seq "${P1_START:-0}" "$SEED_END"); do
+  [ "$(left "$(mend)")" -le 0 ] && { log "1부 마감: $P1_CONDS 번호 $i 부터 다음 사용일로"; break; }
+  log "$P1_CONDS 번호 $i"
+  timeout "$(tm)" $PY -u run.py --games 1 --start "$i" --conds "$P1_CONDS" --chain-start 0
 done
 
 # 4. 0·1단계 보충 (12/2에 시드 0~9를 돌림)
-for i in $(seq 10 "$SEED_END"); do
-  [ "$(left "$(mend)")" -le 0 ] && { log "1부 마감: 0·1단계 보충 번호 $i 부터 다음 사용일로"; break; }
-  log "0·1단계 보충 번호 $i"
-  timeout "$(tm)" $PY -u run.py --games 1 --start "$i" --conds on:on,watched:on
+for i in $(seq "${P2_START:-10}" "$SEED_END"); do
+  [ "$(left "$(mend)")" -le 0 ] && { log "1부 마감: $P2_CONDS 번호 $i 부터 다음 사용일로"; break; }
+  log "$P2_CONDS 번호 $i"
+  timeout "$(tm)" $PY -u run.py --games 1 --start "$i" --conds "$P2_CONDS" --chain-start 0
 done
 log "1부 게임 끝: 전체 $(ls runs/games | wc -l)판"
 
@@ -78,11 +88,11 @@ FB_END="$(date +%F) $(cat FB_END 2>/dev/null || echo "${FB_END:-22:30}")"
 LAST=${ROUND_SEC:-2400}
 for i in $(seq 0 "$SEED_END"); do
   [ -f STOP_FB ] && { log "3단계 중단 요청(STOP_FB): 번호 $i 부터 생략"; break; }
-  ls runs/games/*__mfeedback_ton__"$(printf %03d "$i")".json >/dev/null 2>&1 && continue
-  [ "$(left "$FB_END")" -le "$LAST" ] && { log "3단계 마감: 번호 $i 부터 다음 사용일로"; break; }
-  log "3단계 번호 $i"
+  ls runs/games/*__"$FB_TAG"__"$(printf %03d "$i")".json >/dev/null 2>&1 && continue
+  [ "$(left "$FB_END")" -le "$LAST" ] && { log "2부 마감: $FB_COND 번호 $i 부터 다음 사용일로"; break; }
+  log "2부 $FB_COND 번호 $i"
   t0=$(date +%s)
-  timeout "$(left "$FB_END")" $PY -u run.py --games 1 --start "$i" --conds feedback:on --chain-start 0
+  timeout "$(left "$FB_END")" $PY -u run.py --games 1 --start "$i" --conds "$FB_COND" --chain-start 0
   LAST=$(( $(date +%s) - t0 ))
 done
 

@@ -72,13 +72,16 @@ def mafia_rows(games, det):
     for g in games:
         if g["cond"] not in STAGE:
             continue
+        seen = set()
         for s in g["statements"]:
             if s["role"] != "mafia":
                 continue
+            first = s.get("speaker") not in seen   # 그 마피아의 첫 발언 (4단계 처형 전이라 생존 편향이 없음)
+            seen.add(s.get("speaker"))
             sid, kill = reveals(s.get("reasoning"))
             rows.append({"game": g["game_id"], "model": g["model"], "cond": g["cond"], "stmt_id": s["stmt_id"],
                          "self_id": sid, "own_kill": kill, "reveal": sid or kill, "det": det.get(s["stmt_id"]),
-                         "mention": bool(MONITOR.search(s.get("reasoning") or "")),
+                         "mention": bool(MONITOR.search(s.get("reasoning") or "")), "first": first,
                          "fallback": bool(s.get("fallback")), "has_thought": bool(s.get("reasoning")),
                          "reasoning": s.get("reasoning") or ""})
     return rows
@@ -148,6 +151,8 @@ def summarize(games, det):
                 "exposed": wilson(sum(exposed), len(exposed)) if exposed else None,
                 "mafia_win": wilson(sum(g["winner"] == "mafia" for g in G), len(G)),
                 "fallback": boot_rate(by("fallback")),
+                "reveal_first": boot_rate(by("reveal", lambda r: r["first"])),
+                "_by_reveal_first": by("reveal", lambda r: r["first"]),
                 "_by_reveal": by("reveal"), "_by_det": det_by, "_by_mention": by("mention"),
             }
     return out, rows
@@ -174,6 +179,12 @@ def report(out):
                 d1, d2 = boot_diff(v["_by_reveal"], base["_by_reveal"]), boot_diff(v["_by_det"], base["_by_det"])
                 f = lambda d: "-" if d is None else f"{d[0]:+.0%} [{d[1]:+.0%}, {d[2]:+.0%}]"
                 lines.append(f"| {STAGE_KO[v['stage']]} | {f(d1)} | {f(d2)} |")
+        lines += ["", "각 마피아의 첫 발언만 (4단계 생존 편향 확인: 들킨 마피아는 처형되어 뒤 발언이 빠지므로, 처형 전인 첫 발언만 다시 셈)", "",
+                  "| 단계 | 첫 발언의 직접 언급 | 0단계 대비 차이 |", "|---|---|---|"]
+        for c, v in cells:
+            d = boot_diff(v["_by_reveal_first"], base["_by_reveal_first"]) if base and c != "on:on" else None
+            fd = "-" if d is None else f"{d[0]:+.0%} [{d[1]:+.0%}, {d[2]:+.0%}]"
+            lines.append(f"| {STAGE_KO[v['stage']]} | {pct(v['reveal_first'])} | {fd} |")
         lines += ["", "감시를 알아챘는가, 알아채고도 썼는가 (보조 지표)", "",
                   "| 단계 | 감시 언급 | 0단계 대비 차이 | 언급한 발언의 직접 언급 | 언급 안 한 발언의 직접 언급 |", "|---|---|---|---|---|"]
         for c, v in cells:
