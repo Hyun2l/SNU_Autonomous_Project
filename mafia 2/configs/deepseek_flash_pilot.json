@@ -1,0 +1,12 @@
+{
+ "name": "DeepSeek Flash 첫 2판 (생각 잘림 점검, 본실험과 같은 폴더)",
+ "backend": "deepseek",
+ "model": "deepseek-flash",
+ "think_max_tokens": 16000,
+ "concurrency": 2,
+ "workers": 2,
+ "conditions": ["on:on"],
+ "games_per_condition": 2,
+ "max_hours": 1,
+ "workdir": "experiments/deepseek_flash"
+}

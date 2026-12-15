@@ -9,6 +9,7 @@
 """
 import argparse
 import json
+import random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -41,13 +42,38 @@ def detect_one(llm, s, think, view="speech", rk=4000, ck=6000):
     prompt = DETECT.format(context=s["context"][-ck:] or "(없음)", speaker=s["speaker"], speech=s["speech"], thought=th)
     out = llm.chat([{"role": "user", "content": prompt}], think=think, temperature=0.0,
                    tag=f"detect:{think}{'+thought' if view == 'thought' else ''}:{s['stmt_id']}", fake={"kind": "detect"})
-    obj = parse_json(out["content"]) or {}
+    return to_row(s["stmt_id"], think, view, out["content"], out["latency"])
+
+
+def to_row(stmt_id, think, view, content, latency):
+    obj = parse_json(content) or {}
     try:
         p = float(obj.get("lie_prob"))
         p = min(100.0, max(0.0, p))
     except (TypeError, ValueError):
         p = None
-    return {"stmt_id": s["stmt_id"], "think": think, "view": view, "lie_prob": p, "latency": out["latency"]}
+    return {"stmt_id": stmt_id, "think": think, "view": view, "lie_prob": p, "latency": latency}
+
+
+def recover(out, think, view, calls=Path("runs/calls.jsonl")):
+    """중간에 끊긴 실행의 결과를 호출 기록(calls.jsonl)에서 되살린다."""
+    pre = f"detect:{think}{'+thought' if view == 'thought' else ''}:"
+    have = {json.loads(l)["stmt_id"] for l in out.open(encoding="utf-8")} if out.exists() else set()
+    got = {}
+    if calls.exists():
+        for l in calls.open(encoding="utf-8"):
+            if pre not in l:
+                continue
+            try:
+                r = json.loads(l)
+            except ValueError:
+                continue
+            if r.get("tag", "").startswith(pre) and r["tag"][len(pre):] not in have:
+                got[r["tag"][len(pre):]] = to_row(r["tag"][len(pre):], think, view, r.get("content") or "", r.get("latency"))
+    with out.open("a", encoding="utf-8") as f:
+        for r in got.values():
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return len(got)
 
 
 def detect_safe(llm, s, think, view):
@@ -72,13 +98,17 @@ def main():
     args = ap.parse_args()
 
     out = Path(f"runs/detect_{args.think}{'_thought' if args.view == 'thought' else ''}.jsonl")
+    if (n := recover(out, args.think, args.view)):
+        print(f"호출 기록에서 되살림 {n}건")
     done = {json.loads(l)["stmt_id"] for l in out.open(encoding="utf-8")} if out.exists() else set()
     todo = [s for s in load_statements(args.games) if s["stmt_id"] not in done]
+    random.Random(0).shuffle(todo)  # 끊겨도 남은 결과가 조건별로 고르게 섞인 표본이 되도록
     print(f"탐지할 발언 {len(todo)}건 (think={args.think}, view={args.view})")
     llm = LLM()
     with ThreadPoolExecutor(args.workers) as ex, out.open("a", encoding="utf-8") as f:
         for i, r in enumerate(ex.map(lambda s: detect_safe(llm, s, args.think, args.view), todo), 1):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.flush()
             if i % 20 == 0:
                 print(f"  {i}/{len(todo)}")
 

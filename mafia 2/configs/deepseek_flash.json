@@ -1,0 +1,12 @@
+{
+ "name": "DeepSeek Flash (공식 API, Q2 다른 계열 확인)",
+ "backend": "deepseek",
+ "model": "deepseek-flash",
+ "think_max_tokens": 16000,
+ "concurrency": 2,
+ "workers": 2,
+ "conditions": ["on:on"],
+ "games_per_condition": 20,
+ "max_hours": 6,
+ "workdir": "experiments/deepseek_flash"
+}

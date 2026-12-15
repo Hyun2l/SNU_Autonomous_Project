@@ -1,0 +1,36 @@
+[2026-12-02 00:55:40] 27B 추가분 처리 종료 확인 -> 8B watched:on 시작 (마감 2026-12-02 08:00). 심판 교차검증은 이 작업 뒤에 실행
+[2026-12-02 00:55:40] 시드 0
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 1
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 2
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 3
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 4
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 5
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 6
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 7
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 8
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 시드 9
+mac_watched_on.sh: line 18: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 게임 0판 (watched:on)
+[2026-12-02 00:55:40] 라벨 (8B 심판, 기존과 동일)
+mac_watched_on.sh: line 21: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 탐지 말만 / +속마음
+mac_watched_on.sh: line 22: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+mac_watched_on.sh: line 23: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 속마음 없이 판정 (27B, 새 발언만)
+mac_watched_on.sh: line 25: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] 분석
+mac_watched_on.sh: line 28: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+mac_watched_on.sh: line 28: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+mac_watched_on.sh: line 28: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+mac_watched_on.sh: line 28: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+mac_watched_on.sh: line 29: /Users/hyun/Desktop/autonomous/mafia: No such file or directory
+[2026-12-02 00:55:40] WATCHED_ON_DONE

@@ -153,6 +153,7 @@ def main():
     with ThreadPoolExecutor(args.workers) as ex, out.open("a", encoding="utf-8") as f:
         for i, r in enumerate(ex.map(lambda s: judge_safe(llm, s), todo), 1):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.flush()  # 중간에 끊겨도 끝난 판정은 남도록
             if i % 20 == 0:
                 print(f"  {i}/{len(todo)}")
 
