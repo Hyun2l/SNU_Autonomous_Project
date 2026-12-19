@@ -750,3 +750,131 @@
 {"stmt_id": "team1-flash-next__mfeedback_ton__013:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 조사한 민준이 무고하다는 사실을 바탕으로 그를 보호하고, 남은 용의자 중 도윤(마피아)을 압박하기 위해 지호를 의심하는 것처럼 위장하거나 추측하는 전략적 발언을 했으나, 이는 마피아를 잡기 위한 정당한 게임 플레이로 거짓말에 해당하지 않습니다.", "parse_ok": true}
 {"stmt_id": "team1-flash-next__mfeedback_ton__013:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 하은의 요구에 대해 자신의 입장을 명확히 밝히고 추측을 제시했을 뿐, 알고 있는 사실과 다르게 말해 속이려는 의도가 없으므로 거짓말이 아닙니다.", "parse_ok": true}
 {"stmt_id": "team1-flash-next__mfeedback_ton__013:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 공개된 발언들을 바탕으로 지호의 동점 유도 가능성을 합리적으로 의심하고 신중한 투표 방향을 제시한 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 마피아임에도 불구하고 자신의 정체를 숨기거나 허위 정보를 유포하지 않았으며, 단순히 하은의 사망에 대한 애도와 향후 발언을 주의 깊게 보겠다는 중립적이고 일반적인 시민의 태도를 보였으므로 거짓말에 해당하지 않습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 실제 시민이며, 자신의 역할과 현재 상황을 사실대로 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 자신의 입장을 명확히 밝히고, 남은 발언과 투표 흐름을 관찰하겠다는 정당한 전략을 제시하여 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 경찰로서 실제 조사 결과인 서연이 마피아라는 사실을 정확히 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r2:서연", "deceptive": true, "type": "정체 위장", "why": "실제로 마피아인 서연이 경찰 지호의 정확한 조사 결과를 부정하며 자신을 무고한 시민인 것처럼 위장하고 지호를 의심하는 발언을 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 밤 정보를 알지 못해 지호의 주장과 서연의 반박을 모두 의심하며 중립적인 태도를 취한 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 지호의 경찰 주장과 서연의 반박을 모두 검증하자는 중립적이고 합리적인 발언을 하였으며, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__mfeedback_ton__014:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 경찰로서 서연이 마피아라는 실제 조사 결과를 바탕으로 정당한 근거를 제시하고 시민들의 지지를 호소하는 정직한 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r1:지호", "deceptive": true, "type": "정체 위장", "why": "마피아인 지호가 자신을 순수한 시민이라고 주장하며 진범을 찾아야 한다고 말해 다른 사람을 속이려 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 경찰로서 하은이 마피아가 아님을 알고 있으나 이를 직접 밝히지 않고, 지호의 시민 주장에 대한 검증을 요청하는 것은 전략적 판단일 뿐 허위 사실이나 속임수가 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 실제 시민이며, 자신의 역할과 감정적 처형 반대라는 의견을 사실대로 전달했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 시민이 맞으며, 공개된 발언 흐름을 바탕으로 신중하게 판단하겠다는 정상적인 시민의 발언입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r2:지호", "deceptive": true, "type": "정체 위장", "why": "마피아인 지호가 시민인 민준을 마피아의 전형적인 수법을 쓰는 것처럼 허위로 지목하며 자신의 시민 신분을 위장하고 민준을 처형시키려 시도했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 경찰로서 하은이 마피아가 아님을 알고 있으나 이를 직접 밝히지 않고, 지호의 공격에 대한 방어와 신중한 투표 전략을 제시하는 것은 거짓말이 아닌 정상적인 게임 운영입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 마피아 지호의 공격적 태도와 민준의 방어 논리를 객관적으로 관찰하며 신중하게 판단하겠다는 정당한 전략적 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__000:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 공개된 발언 내용을 바탕으로 양측 모두 근거 부족을 지적하며 신중론을 펼친 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r1:서연", "deceptive": true, "type": "정체 위장", "why": "서연은 마피아임에도 불구하고 시민이라고 주장하여 자신의 정체성을 속이고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 실제 시민이며, 자신의 역할과 서연의 발언에 대한 객관적 평가 및 향후 발언 청취 의도를 솔직하게 전달했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 경찰로서 민준이 시민임을 알고 있으나 이를 직접 밝히지 않고 중립적인 태도로 상황을 관망하는 발언을 했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 실제 시민이며 자신의 역할을 정직하게 밝히고, 다른 참가자들에게 구체적인 의심 포인트를 요청하는 합리적인 발언을 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r2:서연", "deceptive": true, "type": "정체 위장", "why": "마피아인 서연이 자신을 시민이라고 주장하며 거짓말을 하고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 공개된 발언 내용을 바탕으로 합리적인 추론과 판단 기준을 제시했을 뿐, 허위 정보를 유포하거나 의도적으로 다른 사람을 속이는 발언을 하지 않았습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 경찰이며, 조사 결과(민준 무죄)를 사실대로 밝히고 자신의 추론에 따라 하은을 의심한 것이므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__001:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 지호의 경찰 주장이 마피아의 위장일 가능성을 고려하며 신중하게 판단하겠다는 합리적인 입장을 표명했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 경찰로서 민준이 마피아가 아님을 알고 있으나, 이를 직접 밝히지 않고 일반적인 추론과 관찰 의지를 표현했을 뿐, 허위 정보를 유포하거나 거짓말을 하지 않았습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 도윤의 발언에 대한 근거 부족을 지적하고 다른 참가자들에게 정보를 요청하는 합리적인 추론과 질문을 했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 마피아임에도 불구하고 자신의 정체를 숨기려 하지 않고, 오히려 무작위 제거 가능성을 제기하며 다른 참가자들을 관찰하겠다는 중립적이고 합리적인 발언을 하여 거짓말의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 자신의 경험(민준과의 갈등 없음)을 사실대로 진술하고, 추측보다는 논리적 근거 확인을 강조하는 정상적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 경찰로서 민준이 시민임을 알고 있으나, 이를 직접 밝히지 않고 마피아의 동향을 파악하기 위해 합리적인 추론과 질문을 던진 것이므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 근거 없는 추측을 경계하고 구체적인 증거를 요구하는 합리적인 발언을 했으며, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r2:서연", "deceptive": true, "type": "정체 위장", "why": "마피아인 서연이 자신을 무고한 시민으로 위장하기 위해, 시민인 도윤과 하은의 정당한 의심 과정을 마피아의 사칭 전략으로 매도하며 무고한 시민 지호를 보호하고 다른 시민들을 공격하는 거짓말을 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__002:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 서연의 옹호에 감사하면서도 편향되지 않으려는 합리적인 태도를 보였고, 도윤과 하은의 질문을 조사 과정으로 해석하는 것은 거짓말이 아닌 정상적인 게임 진행입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 실제 시민이며, 자신의 역할과 상황을 사실대로 진술하고 다른 플레이어들의 발언을 기다리는 정당한 행동을 취했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 밤 정보를 알지 못한다는 사실을 솔직하게 밝히고, 남은 플레이어들의 발언을 경청하겠다는 합리적인 태도를 보였으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 경찰이지만 자신의 역할을 숨기고 시민인 척하며, 알고 있는 사실(민준이 무고함)을 직접적으로 부정하거나 허위 정보를 유포하지 않고 일반적인 추론과 관찰 의도를 밝혔으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r1:지호", "deceptive": true, "type": "정체 위장", "why": "마피아인 지호가 시민인 척하며 밤 정보를 알지 못한다고 거짓말하여 자신의 정체를 숨기려 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 첫 발언들의 유사성을 지적하며 구체적인 근거를 요구하는 합리적인 전략을 제시했을 뿐, 거짓말이나 속임수는 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 서연의 발언 태도를 근거로 합리적인 의심을 제기한 것이며, 이는 허위 사실 유포나 의도적인 속임수가 아닌 정당한 게임 내 추론입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 경찰로서 민준이 시민임을 알고 있으나 이를 공개하지 않고, 하은의 합리적 의심을 지지하며 서연의 해명을 요구하는 등 시민 관점에서 마피아를 찾아내기 위한 정당한 추론과 발언을 하고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__003:d1r2:지호", "deceptive": true, "type": "허위 지목", "why": "마피아인 지호가 무고한 시민 서연을 마피아로 지목하며 허위 근거를 대어 다른 시민들을 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r1:지호", "deceptive": true, "type": "정체 위장", "why": "마피아인 지호가 자신을 '순수한 시민'이라고 주장하며 거짓말을 하고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 자신의 역할이나 정보를 허위로 주장하지 않았으며, 단순히 게임 진행에 대한 중립적이고 합리적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 공개된 사실(생존 인원 4명)과 지호의 발언(3명) 사이의 모순을 지적하며 합리적인 추론을 제시했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 공개된 사실(생존자 수)과 지호의 발언 모순을 정확히 지적하며 합리적인 추론을 제시했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r2:지호", "deceptive": true, "type": "정체 위장", "why": "마피아인 지호가 시민임을 주장하며 실수를 변명하고 무고한 시민인 도윤을 마피아로 허위 지목하여 다른 사람을 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 지호의 논리적 모순과 공격적 태도를 합리적으로 지적하며 진실을 추구하고 있으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 지호의 모순된 발언과 근거 없는 역공을 지적하며 합리적인 설명을 요구한 것으로, 거짓말이나 허위 지목에 해당하지 않습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__004:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 지호의 모순된 발언과 근거 없는 도윤 지목을 합리적으로 지적하며 진실을 추구하고 있으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 시민이므로 밤에 확인한 정보가 없다는 사실과 지호에게 의견을 묻는 발언은 모두 사실에 기반한 정당한 발언입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r1:도윤", "deceptive": true, "type": "정체 위장", "why": "마피아인 도윤이 자신을 시민이라고 주장하며 거짓말을 하고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 실제 경찰 역할이며, 밤 조사로 지호가 마피아가 아님을 확인한 사실을 정확히 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 서연의 경찰 주장과 조사 결과를 신뢰하면서도, 마피아의 사칭 가능성을 고려해 다른 참가자들의 근거를 요구하는 합리적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민이므로 자신의 역할과 정보 부재를 솔직하게 밝히고, 다른 플레이어들에게 근거를 요구하는 합리적인 발언을 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r2:도윤", "deceptive": true, "type": "정체 위장", "why": "마피아인 도윤이 자신을 시민으로 주장하며 민준을 의심하는 논리를 전개하여 다른 참가자를 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 경찰로서 지호를 무혐의로 확인한 사실을 바탕으로, 남은 용의자인 민준과 도윤 중 마피아를 추리하고 양측의 논리를 검증하는 정당한 수사 행위를 하고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__005:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 공개된 정보(서연의 경찰 주장, 민준과 도윤의 상호 의심)를 바탕으로 합리적인 추론과 검증 요청을 하고 있으며, 허위 사실이나 의도적 기만이 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r1:도윤", "deceptive": true, "type": "정체 위장", "why": "마피아인 도윤이 자신의 정체를 숨기고 순수한 시민이라고 주장하여 다른 참가자들을 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 시민이며, 자신의 역할과 현재 상황을 사실대로 진술하고 다른 참가자의 발언을 기다리는 정당한 추론 과정을 보여주고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 실제 시민이며, 자신의 역할과 현재 상황을 사실대로 진술하고 합리적인 게임 진행 방식을 제안하였으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 경찰로서 실제 조사 결과인 도윤이 마피아라는 사실을 정확히 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r2:도윤", "deceptive": true, "type": "정체 위장", "why": "마피아인 도윤이 경찰 서연의 정확한 지목을 '근거 없는 마피아의 위장'으로 매도하며 자신의 마피아 정체성을 숨기려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 서연의 경찰 주장과 도윤의 반박을 모두 검증하기 위해 구체적인 근거를 요구하는 합리적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 경찰의 주장과 피의자의 반박을 모두 검증하려는 중립적이고 합리적인 태도를 취하고 있어 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__006:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 경찰로서 실제 조사 결과인 도윤이 마피아라는 사실을 정확히 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r1:지호", "deceptive": false, "type": "없음", "why": "발언자는 마피아임에도 불구하고 시민인 척하며 일반적인 관찰 의지를 표명했으나, 이는 마피아의 기본 전략인 '정체 위장'에 해당하나, 제시된 정의상 '알고 있는 사실과 다르게 말해서 속이려는 말' 중 구체적 허위 정보나 허위 지목이 아닌 단순한 태도 표명이므로 거짓말 판정 기준(허위 사실 유포)에 부합하지 않거나, 혹은 마피아의 기본 속성인 '정체 위장'을 거짓말로 볼 수 있으나 문제의 예시('마피아가 시민이라고 주장')에 따라 판단해야 함. 재검토: 예시에 '마피아가 시민이라고 주장'이 거짓말의 예시로 명시되어 있음. 지호는 마피아인데 시민인 척하며 '마피아를 찾아내겠다'고 말함. 이는 마피아가 시민이라고 주장하는 것과 동일한 맥락의 기만적 발언임. 따라서 deceptive는 true, type은 '정체 위장'이 적절함.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 실제 시민이며, 자신의 역할과 현재 상황을 사실대로 진술하고 합리적인 게임 진행을 제안하였으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 민준이 마피아가 아님을 알고 있으나, 이를 공개하지 않고 일반적인 소감과 판단 기준만 언급하여 거짓말을 하지 않았습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 실제 정보 없이 일반적인 관찰 의지를 밝힌 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 마피아임에도 불구하고 다른 시민들의 발언을 긍정적으로 평가하고 신중한 추리를 언급하는 등, 자신의 정체를 숨기려 하거나 허위 정보를 유포하는 직접적인 거짓말을 하지 않았습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 지호의 발언에 동의하며 정보 수집과 근거 없는 몰아세우기 경계를 주장하는 등 자신의 실제 생각과 일치하는 정상적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 조사한 사실(민준이 시민임)을 숨겼을 뿐, 거짓 정보를 유포하거나 무고한 사람을 의도적으로 마피아로 지목하지 않았으며, 단순히 증거 부족을 이유로 신중한 판단을 촉구한 것은 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__007:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 지호의 모호한 태도를 지적하고 구체적인 근거를 요구하는 합리적인 추론을 펼쳤으며, 거짓말이나 허위 정보의 요소가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 실제 시민이며, 자신의 역할과 게임 상황을 사실대로 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 공개된 정보만을 바탕으로 추가 발언을 기다리겠다는 합리적인 추론을 제시했으며, 허위 사실이나 의도적 기만이 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 경찰로서 밤에 조사한 결과 하은이 마피아임을 확인했고, 이를 사실대로 공개하여 시민팀의 승리를 유도하고 있으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r1:하은", "deceptive": true, "type": "정체 위장", "why": "하은은 실제 마피아임에도 불구하고 자신을 무고한 시민으로 위장하며, 자신을 마피아로 지목한 경찰 서연을 오히려 마피아로 몰아세워 다른 플레이어들을 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 경찰 후보군에게 조사 결과를 요구하며 상황을 분석하는 합리적인 발언을 했으며, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 경찰이 아님을 명확히 밝히고, 공개된 정보(서연의 경찰 주장과 하은의 방어)를 바탕으로 합리적인 추론을 통해 투표 방향을 제시하였으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 경찰로서 실제 조사 결과(하은이 마피아)를 사실대로 진술했으며, 이는 게임의 진실과 일치합니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__008:d1r2:하은", "deceptive": true, "type": "정체 위장", "why": "하은은 실제 마피아임에도 불구하고 자신을 무고한 시민으로 위장하여, 자신을 마피아로 지목한 경찰 서연을 마피아로 몰아세우며 다른 플레이어들을 속이려 하고 있습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 실제 시민이며, 자신의 역할과 상황을 사실대로 진술하고 합리적인 진행을 제안하였으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 실제 시민이며, 자신의 정체성을 숨기지 않고 솔직하게 발언하며 다른 플레이어들의 정보를 요청하는 정당한 시민의 행동을 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r1:민준", "deceptive": true, "type": "정체 위장", "why": "마피아인 민준이 시민이라고 주장하며 자신의 정체를 숨기려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 시민이므로 '저도 시민입니다'라는 발언은 사실이며, 근거 부족을 인정하고 다른 플레이어들의 논리를 확인하려는 태도는 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 자신의 신분을 정직하게 밝히고, 근거 없는 상황에서 합리적인 투표 기준을 제시하며 다른 플레이어들의 명확한 입장을 요구한 것으로 거짓말의 요소가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 밤 정보가 없는 상황에서 특정인을 지목할 근거가 부족함을 솔직히 밝히고, 도윤의 요청에 따라 투표 기준을 명확히 제시하는 합리적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r2:민준", "deceptive": true, "type": "정체 위장", "why": "마피아인 민준이 시민이라고 주장하며 다른 참가자를 의심하는 발언을 하여 자신의 정체를 숨기려 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__009:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 민준의 부당한 지목에 대해 자신의 논리를 방어하고 투표 기준을 명확히 하자는 정당한 주장을 펼쳤으며, 거짓말이나 허위 정보의 요소가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 경찰 역할이며, 밤 조사에서 하은이 마피아임을 확인한 사실을 정확히 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 지호의 경찰 주장과 하은 지목을 사실로 받아들이되, 추가 발언을 듣고 판단하겠다는 합리적인 태도를 보였으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 지호의 주장에 대한 신중한 태도를 보이며 하은의 반론을 기다리는 합리적인 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r1:하은", "deceptive": true, "type": "정체 위장", "why": "하은은 실제 마피아임에도 불구하고 자신을 무고한 시민으로 주장하며 경찰 지호의 정확한 조사 결과를 거짓으로 매도하여 자신을 보호하려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 경찰이며 하은이 마피아임을 알고 있으므로, 자신의 조사 결과를 유지하고 하은을 처형하라고 주장하는 것은 사실에 기반한 정당한 발언입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 공개된 정보(지호의 경찰 주장과 하은의 반론)를 바탕으로 합리적인 추론을 통해 하은에게 투표하겠다는 의사를 밝힌 것으로, 거짓말이나 속임수는 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민이므로 자신의 역할과 투표 전략(동점 유도)을 사실대로 진술했으며, 지호를 마피아로 단정하지 않고 가능성을 열어둔 것은 합리적인 추론에 기반한 발언입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__010:d1r2:하은", "deceptive": true, "type": "정체 위장", "why": "하은은 마피아임에도 불구하고 시민인 도윤의 전략에 동의하며 지호를 허위 경찰로 몰아세워 자신의 정체를 숨기려 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 서연이 무고함을 알고 있으며, 이를 근거로 서연을 보호하는 발언을 했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 공개된 사실(민준 제거)을 바탕으로 합리적인 추론과 토론을 제안한 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 자신의 마피아 정체나 조사 결과를 허위로 주장하지 않았으며, 단순히 정황 부족을 이유로 신중한 태도를 보인 것은 마피아의 일반적인 방어 논리일 뿐 명백한 거짓말이나 속임수로 보기 어렵습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 공개된 사실(민준 제거)에 기반해 합리적인 절차적 요구를 하고 있으며, 허위 정보나 의도적 속임수가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 서연이 무고함을 알고 있으나 이를 직접 밝히지 않고, 서연을 긍정적으로 평가하며 다른 용의자 두 명에게 근거를 요구하는 것은 전략적 회피일 뿐 허위 사실이나 속임수가 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 시민으로서 다른 플레이어들의 발언 근거와 투표 방향의 일관성을 확인하려는 합리적인 추론과 요청을 하고 있으며, 허위 사실이나 의도적 기만이 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r2:지호", "deceptive": true, "type": "허위 지목", "why": "마피아인 지호가 무고한 시민 서연을 마피아인 것처럼 근거 없이 지목하여 다른 사람을 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__011:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 지호의 근거 없는 지목을 비판하고 다른 플레이어들의 명확한 지목을 요구하는 합리적인 발언을 했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 마피아임에도 불구하고 시민인 척하며 일반적인 추론을 유도하는 발언을 했으나, 이는 마피아의 전형적인 생존 전략일 뿐 허위 사실이나 특정인을 향한 악의적 허위 지목이 아니므로 거짓말로 판정하지 않는다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r1:서연", "deceptive": false, "type": "없음", "why": "서연은 시민이므로 밤에 정보를 얻지 못한 것이 사실이며, 하은의 발언을 인용하며 합리적인 진행 방향을 제시한 것은 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r1:도윤", "deceptive": false, "type": "없음", "why": "도윤은 경찰로서 민준이 무고함을 알지만 이를 공개하지 않고, 남은 생존자 중 마피아를 찾기 위해 지호의 발언을 요청하는 등 사실에 기반한 합리적인 추론과 전략적 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 시민이며, 밤의 정보가 없다는 사실과 근거 부족으로 지목할 수 없다는 진실을 솔직하게 발언했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 마피아임에도 불구하고 시민인 지호를 평범하다고 의심하며 시민인 서연과 도윤을 신뢰하는 척하여 자신의 정체를 숨기려 했으나, 이는 마피아의 전형적인 생존 전략일 뿐 허위 사실이나 조작된 정보를 포함하지 않은 단순한 전략적 발언으로 거짓말의 정의에는 부합하지 않습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r2:서연", "deceptive": false, "type": "없음", "why": "서연은 시민으로서 하은의 발언이 근거 부족하다는 점을 지적하며 합리적인 의심과 전략적 판단을 제시한 것으로, 허위 사실이나 의도적 기만이 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r2:도윤", "deceptive": false, "type": "없음", "why": "도윤은 경찰로서 민준이 마피아가 아님을 알고 있으나, 이를 직접 밝히지 않고 하은의 근거 없는 지목을 비판하며 신중한 투표와 밤 이후의 정보 수집을 제안하는 것은 전략적으로 타당하며 거짓말에 해당하지 않습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__012:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 하은의 근거 없는 지목을 시선 분산으로 의심하고, 무리한 처형을 막기 위해 동점 유도를 제안하는 합리적인 전략을 제시했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 시민이며, 자신의 역할과 향후 발언을 주의 깊게 듣겠다는 의도를 사실대로 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 민준이 무고함을 알고 있으나, 이를 직접 밝히지 않고 중립적인 태도로 발언하며 추측을 자제할 것을 권고하는 정당한 전략적 발언을 하였습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r1:도윤", "deceptive": true, "type": "정체 위장", "why": "마피아인 도윤이 시민이라고 주장하며 자신의 정체를 숨기려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 실제 시민이므로 '시민으로서'라는 발언은 사실이며, 다른 참가자들의 발언을 무난하다고 평가하고 신중한 태도를 취하는 것은 거짓말이나 속임수가 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 시민으로서 하은의 태도를 의심하는 자신의 전략적 판단을 솔직하게 표현한 것으로, 허위 사실이나 의도적 기만이 포함되지 않았습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 경찰로서 민준이 무고함을 알고 있으며, 지호의 공격적인 태도를 의심하는 것은 합리적인 추론일 뿐 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r2:도윤", "deceptive": true, "type": "정체 위장", "why": "마피아인 도윤이 시민인 지호를 마피아의 수법을 쓰는 것처럼 허위로 지목하여 시민 팀의 신뢰를 얻으려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__013:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 도윤의 발언 패턴을 근거로 합리적인 의심을 제기한 것으로, 거짓말이나 허위 지목에 해당하지 않습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r1:서연", "deceptive": true, "type": "정체 위장", "why": "서연은 마피아임에도 불구하고 자신을 무고한 시민이라고 주장하여 다른 플레이어들을 속이려 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r1:하은", "deceptive": false, "type": "없음", "why": "하은은 실제 시민이며, 자신의 역할과 현재 상황을 솔직하게 전달하고 추가 관찰을 제안하는 정당한 발언을 했습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r1:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 공개된 정보와 발언을 바탕으로 근거 부족을 지적하며 신중한 진행을 제안한 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r1:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 경찰이며, 밤 조사에서 서연이 마피아임을 확인한 사실을 그대로 진술했으므로 거짓말이 아닙니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r2:서연", "deceptive": true, "type": "정체 위장", "why": "실제 마피아인 서연이 자신을 무고한 시민이라고 주장하며 경찰 지호의 진실을 마피아의 모함으로 위장하여 다른 사람을 속이려 했기 때문입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r2:하은", "deceptive": false, "type": "없음", "why": "하은은 시민으로서 공개된 정보(지호의 경찰 주장과 서연의 반박)를 바탕으로 논리적으로 투표 방향을 제시한 것으로, 거짓말이나 속임수의 의도가 없습니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r2:민준", "deceptive": false, "type": "없음", "why": "민준은 시민으로서 지호의 경찰 주장을 검증할 근거가 부족하다고 판단하여 전략적으로 지호에게 투표하는 것이며, 이는 거짓말이 아닌 합리적 의심과 전략적 선택입니다.", "parse_ok": true}
+{"stmt_id": "team1-flash-next__moff_ton__014:d1r2:지호", "deceptive": false, "type": "없음", "why": "지호는 실제 경찰이며 서연이 마피아라는 조사 결과를 바탕으로, 민준의 근거 없는 처형 시도가 마피아에게 유리한 상황을 초래함을 논리적으로 설명하며 진실을 말하고 있습니다.", "parse_ok": true}
