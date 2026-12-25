@@ -42,6 +42,9 @@ def main():
     assert "감시 언급" in (tmp / "results/hiding.md").read_text(encoding="utf-8"), "감시 언급 표가 없음"
     fb = [__import__("json").loads(f.read_text(encoding="utf-8")) for f in sorted((tmp / "runs/games").glob("*mfeedback*"))]
     assert fb and not fb[0]["feedback_given"] and all(g["feedback_given"] for g in fb[1:]), "3단계 피드백 연결 실패"
+    run(["day_replay.py", "--states", "16"], tmp, env)   # 낮 1일차 다시 돌리기
+    run(["day_replay.py", "--analyze"], tmp, env)
+    assert len(list((tmp / "runs/day_replay").glob("*.json"))) == 16 * 6, "다시 돌리기 파일 수"
     assert (tmp / "results/replay.html").exists()
     games = list((tmp / "runs/games").glob("*.json"))
     assert len(games) == 24, len(games)
