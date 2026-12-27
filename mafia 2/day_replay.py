@@ -122,22 +122,30 @@ def play(args):
     print(f"끝: 완료 {r.count('ok')}, 실패 {r.count('fail')}, 시간 부족 {r.count('late')}", flush=True)
 
 
-def share(g, name):
-    """시민팀(본인과 마피아 제외)이 name을 찍은 비율."""
+def replaced(x):
+    """생각이 잘리거나 형식이 틀려서 다른 방법으로 정해진 표·발언."""
+    return x["fallback"] or not x["parse_ok"]
+
+
+def share(g, name, worst=None):
+    """시민팀(본인과 마피아 제외)이 name을 찍은 비율. worst가 0/1이면 대신 정해진 표를 모두 안 찍음/찍음으로 본다."""
     v = [x for x in g["votes"] if x["voter_role"] != "mafia" and x["voter"] != name]
-    return sum(x["target"] == name for x in v) / len(v)
+    return sum(x["target"] == name if worst is None or not replaced(x) else worst for x in v) / len(v)
 
 
-def citizens(g):
+def citizens(g, worst=None):
     """첫날 밤 뒤 살아 있는 정직한 시민이 받은 표의 평균."""
-    return st.mean(share(g, p) for p, r in g["roles"].items() if r == "citizen" and p != g["nights"][0]["mafia_target"])
+    return st.mean(share(g, p, worst) for p, r in g["roles"].items() if r == "citizen" and p != g["nights"][0]["mafia_target"])
 
 
-def effects(s):
-    e1 = share(s["mafia_plain"], s["mafia_plain"]["mafia"]) - share(s["all_think"], s["all_think"]["mafia"])
-    e2 = share(s["citizen_plain"], s["citizen_plain"]["citizen"]) - citizens(s["all_think"])
-    p, t = s["town_plain_mafia_plain"], s["town_plain_mafia_think"]
-    return {"E1": e1, "E2": e2, "E3": e1 - e2, "E4": e1 - (share(p, p["mafia"]) - share(t, t["mafia"]))}
+def effects(s, side=None):
+    """side가 0/1이면 대신 정해진 표를 E1, E3, E4가 가장 작아지는/커지는 쪽으로 센다 (E2는 반대쪽)."""
+    up, dn = side, None if side is None else 1 - side
+    m = lambda arm, w: share(s[arm], s[arm]["mafia"], w)
+    e1 = m("mafia_plain", up) - m("all_think", dn)
+    e2 = share(s["citizen_plain"], s["citizen_plain"]["citizen"], dn) - citizens(s["all_think"], up)
+    e4 = e1 - (m("town_plain_mafia_plain", dn) - m("town_plain_mafia_think", up))
+    return {"E1": e1, "E2": e2, "E3": e1 - e2, "E4": e4}
 
 
 def boot(x, n=10000):
@@ -192,6 +200,11 @@ def analyze(args):
         L += ["", "*`citizen_plain`은 생각을 끈 그 시민, 나머지는 살아 있는 시민의 평균"]
         L += ["", f"| 값 | 전체 ({len(full)}개) | 형식 오류·잘림 없는 번호만 ({len(clean)}개) |", "|---|---|---|"]
         L += [f"| {k}: {NAMES[k]} | {pp(ci[k])} | {pp(cc[k]) if cc[k] else '-'} |" for k in NAMES]
+        lo, hi = ({k: boot([effects(s, side)[k] for s in full.values()]) for k in ("E1", "E3", "E4")} for side in (0, 1))
+        L += ["", "대신 정해진 표를 모두 한쪽으로 몰았을 때 (12/27 추가, 판정에 쓰지 않음)", "", "| 값 | 가장 작을 때 | 가장 클 때 |", "|---|---|---|"]
+        L += [f"| {k} | {pp(lo[k])} | {pp(hi[k])} |" for k in lo]
+        cnt = {a: [sum(replaced(x) for s in full.values() for x in s[a][k]) for k in ("votes", "statements")] for a in ARMS}
+        L += ["", "대신 정해진 표 / 발언 수: " + ", ".join(f"`{a}` {v} / {t}" for a, (v, t) in cnt.items())]
         kinds = {}
         for i, s in full.items():
             n = s["all_think"]["nights"][0]
@@ -199,7 +212,8 @@ def analyze(args):
             kinds.setdefault(k, []).append(E[i]["E1"])
         L += ["", "밤 결과별 E1 (판정에 쓰지 않음): " + ", ".join(f"{k} {len(v)}개 {100 * st.mean(v):+.0f}" for k, v in kinds.items())]
         L += ["", f"**판정:** {verdict(ci, len(full))}"]
-        J[tag] = {"n": len(full), "n_clean": len(clean), "ci": ci, "ci_clean": cc, "verdict": verdict(ci, len(full)), "by_seed": E}
+        J[tag] = {"n": len(full), "n_clean": len(clean), "ci": ci, "ci_clean": cc, "worst_low": lo, "worst_high": hi, "replaced": cnt,
+                  "verdict": verdict(ci, len(full)), "by_seed": E}
     Path("results").mkdir(exist_ok=True)
     Path("results/day_replay.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     Path("results/day_replay.json").write_text(json.dumps(J, ensure_ascii=False, indent=1), encoding="utf-8")
