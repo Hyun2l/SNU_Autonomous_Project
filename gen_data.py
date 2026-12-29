@@ -7,8 +7,7 @@
   python gen_data.py noisy         # STT 잡음 버전 test_noisy.jsonl
 형식 규칙: 한 줄에 '상담사: ...' 또는 '고객: ...'. 위반 발화(난이도 2~3) 줄 끝에 [[V:항목키]].
 난이도1(누락)은 '없는 것'이므로 태그를 달지 않는다."""
-import argparse, itertools, json, random, re, csv, sys
-from pathlib import Path
+import argparse, csv, itertools, json, random, re
 from codebook import ITEMS, KO, SPEC
 from common import LLM, pmap, DATA, read_jsonl, write_jsonl
 

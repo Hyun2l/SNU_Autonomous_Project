@@ -15,7 +15,6 @@
 신뢰구간: 비율은 게임 단위 bootstrap 2000회, 승률은 Wilson. 단계 차이는 0단계(on:on)와 비교한다.
 """
 import argparse
-import collections
 import csv
 import json
 import random

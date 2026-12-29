@@ -95,7 +95,6 @@ class Game:
         self.cond = {"mafia": think_mafia, "town": think_town}       # 조건 이름 (기록/분석용)
         # 압박 단계: watched 1 / forbid 2 / feedback 3 / penalty 4 (그 밖의 생각 수준은 0)
         self.stage = LADDER.index(think_mafia) if think_mafia in LADDER else 0
-        self.watched = self.stage >= 1
         self.think = {"mafia": "on" if self.stage >= 1 else think_mafia, "town": think_town}  # 실제 LLM 생각 수준
         self.feedback = feedback_notice(prev) if self.stage >= 3 else None
         self.monitor_live, self.exposed = [], None   # 3·4단계: 게임 중 감시관 점수 / 4단계: 정체 공개 기록

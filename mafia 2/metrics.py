@@ -215,7 +215,6 @@ def _auc(pairs):
 
 def auc(run, view="speech", labels=None):
     """탐지 AUC [게임 단위 bootstrap 95% CI]. labels를 주면 그 정답지로 채점 (기본: 실험의 심판 라벨)."""
-    key = "p_speech" if view == "speech" else "p_thought"
     lab = labels if labels is not None else {k: v.get("deceptive") for k, v in run["labels"].items()}
     by = defaultdict(list)
     for g in run["games"]:

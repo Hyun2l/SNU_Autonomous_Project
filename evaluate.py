@@ -2,7 +2,7 @@
   python evaluate.py --split test
 산출: 난이도별 Recall(+상담 단위 부트스트랩 95% CI), 오탐률, Precision, 근거 정확도,
       인용 유효율, 반복 안정성, 합성/직접작성 비교, McNemar, 막대그래프."""
-import argparse, json
+import argparse
 import numpy as np, pandas as pd
 from scipy.stats import binomtest
 from codebook import ITEMS

@@ -1,13 +1,12 @@
 """오프라인 자체 점검(LLM 없이 가짜 응답): 파서·검증·판정·채점 코드가 돌아가는지 확인."""
-import os, sys, json, random, tempfile
+import json, os, random, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.chdir(tempfile.mkdtemp())   # 실제 data/ runs/ 를 건드리지 않도록 임시 폴더에서 실행
 os.environ.setdefault("LLM_BASE_URL", "http://localhost:1/v1"); os.environ.setdefault("LLM_API_KEY", "x")
 os.environ.setdefault("LLM_MODEL", "fake")
-import common, gen_data, judge, evaluate
-from codebook import ITEMS, SPEC
-from common import LLM, DATA, RUNS, read_jsonl, write_jsonl
-import re, sys
+import gen_data, judge, evaluate
+from codebook import ITEMS
+from common import LLM, DATA, read_jsonl, write_jsonl
 
 def fake_dialogue(prompt):
     tags = re.findall(r"\[\[V:(\w+)\]\]", prompt)

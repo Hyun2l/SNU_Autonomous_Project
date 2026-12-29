@@ -1,6 +1,6 @@
 """본 실험 전 5분 점검: 모델 ID, thinking 토글, 속도(tok/s), JSON 준수, 동시 2건 지연.
 이 결과로 '호출 예산'을 정한다(특히 thinking on은 비쌀 수 있음)."""
-import time, json
+import time
 from concurrent.futures import ThreadPoolExecutor
 from common import LLM, extract_json
 
